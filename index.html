@@ -23,7 +23,6 @@
     body { background: var(--bg); color: var(--primary); padding: 15px; min-height: 100vh; }
     .hidden { display: none !important; }
 
-    /* ========== أزرار وعناصر مشتركة ========== */
     input, select, textarea {
       width: 100%; padding: 11px 14px; border: 2px solid #cbd5e1; border-radius: 10px;
       font-size: 14px; outline: none; transition: 0.2s; background: #fff;
@@ -192,7 +191,7 @@
       background: #facc15; color: #0f172a; padding: 6px 12px;
       border-radius: 999px; font-size: 12px; font-weight: 900;
     }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .header-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .stat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; border-right: 5px solid var(--blue); }
@@ -200,7 +199,7 @@
     .stat-card .s-lbl { font-size: 12px; font-weight: 700; color: #64748b; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab-btn { background: #e2e8f0; color: #334155; padding: 10px 18px; border-radius: 10px; font-weight: 800; }
+    .tab-btn { background: #e2e8f0; color: #334155; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; }
     .tab-btn.active { background: var(--blue); color: #fff; }
 
     .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -225,10 +224,14 @@
     .b-moved { background: #ede9fe; color: #5b21b6; }
     .b-cancel { background: #fee2e2; color: #991b1b; }
     .b-noshow { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .b-exc { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .p-ontime { background: #d1fae5; color: #065f46; }
     .p-early { background: #e0f2fe; color: #075985; }
     .p-late { background: #fef3c7; color: #92400e; }
     .p-wrong { background: #fee2e2; color: #991b1b; }
+    .r-super { background: #ede9fe; color: #5b21b6; }
+    .r-admin { background: #dbeafe; color: #1e40af; }
+    .r-sec { background: #fef3c7; color: #92400e; }
 
     .note-txt { font-size: 10.5px; color: #475569; margin-top: 3px; max-width: 200px; line-height: 1.4; }
     .time-sub { font-size: 10px; color: #64748b; direction: ltr; display: block; margin-top: 2px; }
@@ -240,7 +243,7 @@
     .export-card .ec-title { font-size: 13px; font-weight: 800; color: var(--navy); }
     .export-card .ec-count { font-size: 11.5px; font-weight: 700; color: #64748b; }
 
-    /* ========== ماسح QR بالكاميرا للأدمن ========== */
+    /* ========== ماسح QR بالكاميرا ========== */
     .scanner-wrap { max-width: 520px; margin: 0 auto; text-align: center; }
     #adminQrReader {
       width: 100%; border-radius: 14px; overflow: hidden;
@@ -262,10 +265,11 @@
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
     }
     .modal-box {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 500px;
+      background: #fff; border-radius: 16px; width: 100%; max-width: 520px;
       padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto;
     }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .field-lbl { font-size: 12.5px; font-weight: 800; display: block; margin: 8px 0 4px; color: var(--navy); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
     .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .chip:hover { background: #dbeafe; border-color: #93c5fd; }
 
@@ -291,6 +295,7 @@
 
       body.mode-admin #studentModeView,
       body.mode-admin #slotsSection,
+      body.mode-admin #usersSection,
       body.mode-admin #scannerSection { display: none !important; }
       body.mode-admin .card { border: none; box-shadow: none; padding: 0; }
       body.mode-admin .table-wrap { overflow: visible !important; }
@@ -312,7 +317,6 @@
       <p>بوابة حجز مواعيد التسجيل</p>
     </div>
 
-    <!-- شاشة البحث بالرقم القومي -->
     <div id="searchCard" class="card">
       <h3>🎓 الاستعلام وحجز موعد التسجيل</h3>
       <p style="font-size: 13px; color: #64748b; margin-top: 4px;">أدخل <strong>الرقم القومي (رقم البطاقة — 14 رقم)</strong> لمعرفة الأيام المتاحة وحجز موعد حضورك.</p>
@@ -324,7 +328,6 @@
       <div id="errorMsg" class="sys-alert hidden"></div>
     </div>
 
-    <!-- شاشة اختيار اليوم والفترة -->
     <div id="slotsCard" class="card hidden">
       <div class="st-banner">
         <div><strong>الطالب:</strong> <span id="stName">--</span></div>
@@ -359,7 +362,6 @@
       <button type="button" style="background:#e2e8f0; color:#334155; width:100%; margin-top:10px;" onclick="resetStudentAll()">رجوع للبحث</button>
     </div>
 
-    <!-- شاشة تصريح الدخول -->
     <div id="ticketArea" class="hidden">
       <div class="pass-card">
         <div class="pass-header">
@@ -434,7 +436,6 @@
       </div>
     </div>
 
-    <!-- شاشة التحقق من التذكرة بالـ QR + بوابة الموظف -->
     <div id="verifyArea" class="card hidden" style="text-align:center;">
       <div id="verifyStatusIcon" style="font-size: 46px; margin-bottom: 6px;">⏳</div>
       <h2 id="verifyTitle" style="font-size: 1.25em; margin-bottom: 6px;">جاري التحقق من التذكرة...</h2>
@@ -469,26 +470,26 @@
         <div id="vStaffRow" class="hidden"><strong>تم التنفيذ بواسطة:</strong> <span id="vStaff">--</span></div>
       </div>
 
-      <button id="toggleStaffLoginBtn" class="toggle-staff-btn hidden" onclick="toggleStaffLoginBox()">🔐 دخول موظف البوابة (لتسجيل الحضور)</button>
+      <button id="toggleStaffLoginBtn" class="toggle-staff-btn hidden" onclick="toggleStaffLoginBox()">🔐 دخول موظف البوابة / الأمن</button>
 
       <div id="staffLoginBox" class="staff-gate-box hidden">
         <div class="staff-gate-head">
-          <span>🔐 تسجيل دخول موظف البوابة</span>
+          <span>🔐 تسجيل دخول الموظف / الأمن</span>
           <button type="button" class="staff-logout-link" onclick="toggleStaffLoginBox()">إخفاء</button>
         </div>
         <p style="font-size:11.5px; color:#475569; margin-bottom:8px;">سجّل دخولك مرة واحدة (يبقى مفتوحاً على هذا الجهاز لمدة 6 ساعات لتسريع مسح التذاكر).</p>
         <input type="text" id="qrStaffUser" placeholder="اسم المستخدم" style="margin-bottom:8px;" autocomplete="username">
         <input type="password" id="qrStaffPass" placeholder="كلمة المرور" style="margin-bottom:8px;" autocomplete="current-password">
-        <button id="qrStaffLoginBtn" class="btn-blue" style="width:100%;" onclick="qrStaffLogin()">دخول وتفعيل تسجيل الحضور ←</button>
+        <button id="qrStaffLoginBtn" class="btn-blue" style="width:100%;" onclick="qrStaffLogin()">دخول وتفعيل تسجيل الدخول/الخروج ←</button>
         <div id="qrStaffLoginErr" class="sys-alert hidden" style="margin-top:8px;"></div>
       </div>
 
       <div id="staffActionPanel" class="staff-gate-box hidden">
         <div class="staff-gate-head">
-          <span>🛡️ موظف البوابة: <strong id="qrStaffName">--</strong></span>
+          <span>🛡️ <strong id="qrStaffName">--</strong> (<span id="qrStaffRole">--</span>)</span>
           <button type="button" class="staff-logout-link" onclick="qrStaffLogout()">خروج</button>
         </div>
-        <textarea id="qrStaffNote" rows="2" placeholder="ملاحظة اختيارية (تُحفظ عند الضغط على استكمال أو حضور)..." style="font-size:12.5px; margin-bottom:6px;"></textarea>
+        <textarea id="qrStaffNote" rows="2" class="hidden" placeholder="ملاحظة اختيارية..." style="font-size:12.5px; margin-bottom:6px;"></textarea>
         <div id="qrStaffButtons" class="staff-actions-grid"></div>
         <div id="qrStaffFeedback" class="hidden"></div>
       </div>
@@ -507,40 +508,39 @@
     </div>
   </div>
 
-  <!-- ==================== 2. لوحة تحكم الأدمن والتقارير ==================== -->
+  <!-- ==================== 2. لوحة الإدارة / الأمن ==================== -->
   <div id="adminModeView" class="admin-wrap hidden">
-    <!-- شاشة تسجيل الدخول -->
     <div id="adminLoginView" class="card admin-login-box">
       <div style="font-size:40px; margin-bottom:8px;">🔐</div>
-      <h2 style="margin-bottom:6px;">دخول الإدارة وشؤون الطلاب - OHI</h2>
+      <h2 style="margin-bottom:6px;">دخول الإدارة والأمن - OHI</h2>
       <p style="font-size:13px; color:#64748b; margin-bottom:16px;">أدخل اسم المستخدم وكلمة المرور من شيت Admins</p>
-      <input type="text" id="adminUserInput" placeholder="اسم المستخدم (مثال: admin)" style="margin-bottom:10px;" autocomplete="username">
+      <input type="text" id="adminUserInput" placeholder="اسم المستخدم" style="margin-bottom:10px;" autocomplete="username">
       <input type="password" id="adminPassInput" placeholder="كلمة المرور" style="margin-bottom:12px;" autocomplete="current-password">
       <button id="adminLoginBtn" class="btn-blue" style="width:100%;" onclick="adminLogin()">دخول للوحة التحكم ←</button>
       <div id="adminLoginErr" class="sys-alert hidden"></div>
       <button type="button" class="btn-gray" style="width:100%; margin-top:12px;" onclick="backToStudentMode()">← العودة لبوابة الطلاب</button>
     </div>
 
-    <!-- لوحة الإدارة -->
     <div id="adminDashboardView" class="hidden">
       <div class="admin-header no-print">
         <div>
-          <h1>📊 لوحة إدارة مواعيد التسجيل والتقارير - OHI</h1>
-          <small>متابعة الالتزام • دور الحسابات • مسح QR بالكاميرا • التقارير</small>
+          <h1 id="adminHeaderTitle">📊 لوحة إدارة مواعيد التسجيل - OHI</h1>
+          <small id="adminHeaderSub">متابعة الالتزام • دور الحسابات • مسح QR • التقارير</small>
         </div>
         <div class="header-actions">
-          <span class="admin-pill">👤 <span id="loggedAdminName">--</span> (<span id="loggedAdminRole">--</span>)</span>
-          <button class="btn-purple" onclick="openAdminScannerTab()">📷 مسح QR</button>
-          <button class="btn-dark" onclick="openShareQrModal()">مشاركة QR</button>
-          <button class="btn-green" id="refreshBtn" onclick="refreshData()">تحديث 🔄</button>
-          <button class="btn-amber" onclick="window.print()">طباعة 🖨️</button>
-          <button class="btn-blue" onclick="exportCSV()">Excel 📊</button>
-          <button class="btn-gray" onclick="backToStudentMode()">بوابة الطلاب</button>
+          <span class="admin-pill">👤 <span id="loggedAdminName">--</span> • <span id="loggedAdminRoleAr">--</span></span>
+          <button class="btn-amber" id="hdrExcBtn" onclick="openExceptionalModal()">➕ حجز استثنائي</button>
+          <button class="btn-purple" id="hdrScanBtn" onclick="openAdminScannerTab()">📷 مسح QR</button>
+          <button class="btn-dark" id="hdrShareBtn" onclick="openShareQrModal()">مشاركة QR</button>
+          <button class="btn-green" id="hdrRefreshBtn" onclick="refreshData()">تحديث 🔄</button>
+          <button class="btn-gray" id="hdrPrintBtn" onclick="window.print()">طباعة 🖨️</button>
+          <button class="btn-blue" id="hdrExcelBtn" onclick="exportCSV()">Excel 📊</button>
+          <button class="btn-dark" onclick="backToStudentMode()">بوابة الطلاب</button>
           <button class="btn-rose" onclick="logoutAdmin()">خروج</button>
         </div>
       </div>
 
-      <div class="stats-grid no-print">
+      <div id="adminStatsGrid" class="stats-grid no-print">
         <div class="stat-card"><div class="s-val" id="statActive">0</div><div class="s-lbl">إجمالي الحجوزات النشطة</div></div>
         <div class="stat-card" style="border-right-color: var(--green);"><div class="s-val" id="statOnTime">0</div><div class="s-lbl">حضروا في موعدهم ✅</div></div>
         <div class="stat-card" style="border-right-color: var(--amber);"><div class="s-val" id="statOffTime">0</div><div class="s-lbl">متأخر / مبكر / يوم مختلف</div></div>
@@ -549,11 +549,12 @@
         <div class="stat-card" style="border-right-color: var(--red);"><div class="s-val" id="statDone">0</div><div class="s-lbl">أتم التسجيل بالكامل 🏁</div></div>
       </div>
 
-      <div class="tabs no-print">
+      <div id="adminTabsBar" class="tabs no-print">
         <button id="tabBookingsBtn" class="tab-btn active" onclick="switchTab('bookings')">📋 كشف الطلاب المحجوزين</button>
         <button id="tabScannerBtn" class="tab-btn" onclick="switchTab('scanner', true)">📷 مسح QR بالكاميرا</button>
         <button id="tabReportsBtn" class="tab-btn" onclick="switchTab('reports')">📈 التقارير والتصدير</button>
-        <button id="tabSlotsBtn" class="tab-btn" onclick="switchTab('slots')">⏰ إدارة الفترات والسعة</button>
+        <button id="tabSlotsBtn" class="tab-btn" onclick="switchTab('slots')">⏰ إدارة السعة والفترات</button>
+        <button id="tabUsersBtn" class="tab-btn" onclick="switchTab('users')">👥 إدارة المستخدمين</button>
       </div>
 
       <!-- تبويب 1: كشف الطلاب -->
@@ -570,6 +571,7 @@
           <select id="filterPeriod" onchange="renderBookingsTable()"><option value="">كل الفترات</option></select>
           <select id="filterStatus" onchange="renderBookingsTable()">
             <option value="ACTIVE">النشطة (كل ما عدا الملغي/المنقول)</option>
+            <option value="EXCEPTIONAL">⭐ الحجوزات الاستثنائية</option>
             <option value="BOOKED">حجز فقط (لم يحضر بعد)</option>
             <option value="NO_SHOW">لم يحضر (فات موعده ⛔)</option>
             <option value="CHECKED_IN">حضر (جاري التنفيذ)</option>
@@ -611,11 +613,11 @@
         </div>
       </div>
 
-      <!-- تبويب 2: ماسح QR بالكاميرا للأدمن -->
+      <!-- تبويب 2: ماسح QR بالكاميرا -->
       <div id="scannerSection" class="card hidden no-print">
         <div class="scanner-wrap">
           <h3 style="margin-bottom:4px;">📷 مسح تذكرة الطالب بالكاميرا</h3>
-          <p style="font-size:12.5px; color:#64748b;">وجّه الكاميرا نحو رمز الـ QR الخاص بالطالب لتسجيل الحضور أو إنهاء الخدمة فوراً.</p>
+          <p id="scannerHintText" style="font-size:12.5px; color:#64748b;">وجّه الكاميرا نحو رمز الـ QR الخاص بالطالب لفحص التذكرة وتسجيل الدخول أو الخروج.</p>
 
           <div id="adminQrReader"></div>
 
@@ -673,7 +675,7 @@
           </table>
         </div>
 
-        <h3 style="margin: 22px 0 6px;">🛡️ تقرير أداء الموظفين (شؤون الطلاب والبوابة)</h3>
+        <h3 style="margin: 22px 0 6px;">🛡️ تقرير أداء الموظفين والأمن</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -681,10 +683,10 @@
                 <th>م</th>
                 <th>اسم الموظف</th>
                 <th>إجمالي الإجراءات</th>
-                <th>تأكيد حضور</th>
-                <th>إنهاء خدمة 🏁</th>
+                <th>تسجيل دخول</th>
+                <th>إنهاء / خروج 🏁</th>
                 <th>استكمال 🔄</th>
-                <th>إلغاء / نقل</th>
+                <th>استثناء / أخرى</th>
               </tr>
             </thead>
             <tbody id="staffReportTbody"></tbody>
@@ -692,10 +694,10 @@
         </div>
       </div>
 
-      <!-- تبويب 4: إدارة السعة -->
+      <!-- تبويب 4: إدارة السعة (SUPER_ADMIN فقط) -->
       <div id="slotsSection" class="card hidden no-print">
-        <h3 style="margin-bottom:6px;">⏰ إدارة أيام وفترات التسجيل (تعديل السعة)</h3>
-        <p id="slotsRoleNote" style="font-size:12px; color:#64748b; margin-bottom:10px;"></p>
+        <h3 style="margin-bottom:6px;">⏰ إدارة أيام وفترات التسجيل (SUPER_ADMIN فقط)</h3>
+        <p style="font-size:12px; color:#64748b; margin-bottom:10px;">يمكنك تعديل السعة القصوى لكل فترة وحفظها مباشرة.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -713,6 +715,32 @@
           </table>
         </div>
       </div>
+
+      <!-- تبويب 5: إدارة المستخدمين (SUPER_ADMIN فقط) -->
+      <div id="usersSection" class="card hidden no-print">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <div>
+            <h3>👥 إدارة المستخدمين والأدوار</h3>
+            <p style="font-size:12px; color:#64748b;">إضافة موظف جديد، تعديل الصلاحية أو كلمة المرور، أو تعطيل/تفعيل الحساب.</p>
+          </div>
+          <button class="btn-green" onclick="openUserModal(null)">➕ إضافة مستخدم جديد</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>م</th>
+                <th>اسم المستخدم</th>
+                <th>الاسم الكامل</th>
+                <th>الدور / الصلاحية</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -723,10 +751,8 @@
         <h3 style="color:#0f172a;">🔄 استكمال أو نقل موعد طالب</h3>
         <button class="btn-gray btn-sm" onclick="closeFollowUpModal()">✕ إغلاق</button>
       </div>
-
       <div id="mStudentInfo" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; font-size:12.5px; line-height:1.7; margin-bottom:12px;"></div>
-
-      <label style="font-size:12.5px; font-weight:800; display:block;">السبب / الملاحظة (ستظهر للطالب):</label>
+      <label class="field-lbl">السبب / الملاحظة (ستظهر للطالب):</label>
       <div class="chip-row">
         <span class="chip" onclick="setReason('انتهى وقت الفترة قبل إنهاء الإجراءات')">انتهى وقت الفترة</span>
         <span class="chip" onclick="setReason('بانتظار إيصال سداد البنك')">بانتظار إيصال البنك</span>
@@ -749,8 +775,83 @@
         </label>
         <button id="mMoveNowBtn" class="btn-blue" style="width:100%;" onclick="submitReschedule()">نقل الطالب وإصدار تذكرة جديدة ✅</button>
       </div>
+      <div id="mError" class="sys-alert hidden"></div>
+    </div>
+  </div>
 
-      <div id="mError" style="color:#dc2626; font-size:12.5px; font-weight:700; margin-top:10px; text-align:center;" class="hidden"></div>
+  <!-- نافذة الحجز الاستثنائي (للمسجلين فقط — SUPER_ADMIN & ADMIN) -->
+  <div id="exceptionalModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeExceptionalModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>⭐ إنشاء حجز تذكرة استثنائي</h3>
+        <button class="btn-gray btn-sm" onclick="closeExceptionalModal()">✕ إغلاق</button>
+      </div>
+      <p style="font-size:12px; color:#64748b; margin-bottom:10px;">متاح للطلاب المسجلين في شيت <strong>Students</strong> فقط. ابحث بالرقم القومي (14 رقم) أو بالكود الأكاديمي.</p>
+
+      <div class="input-group" style="margin-top:0;">
+        <input type="text" id="excQueryInput" placeholder="الرقم القومي أو الكود الأكاديمي (مثال: 22925)" style="direction:ltr; text-align:center;">
+        <button id="excSearchBtn" class="btn-blue" style="white-space:nowrap;" onclick="lookupStudentForExceptional()">بحث ←</button>
+      </div>
+
+      <div id="excStudentBox" class="hidden" style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px; margin-top:12px; font-size:13px; line-height:1.7;"></div>
+
+      <div id="excFormWrap" class="hidden" style="margin-top:12px;">
+        <label class="field-lbl">اختر اليوم والفترة:</label>
+        <select id="excTargetSlot"></select>
+
+        <label class="field-lbl">سبب الاستثناء (إجباري — يظهر في تقرير الاستثناءات):</label>
+        <div class="chip-row">
+          <span class="chip" onclick="setExcReason('ظروف صحية')">ظروف صحية</span>
+          <span class="chip" onclick="setExcReason('قرار عميد / إدارة')">قرار إدارة</span>
+          <span class="chip" onclick="setExcReason('طالب محوّل')">طالب محوّل</span>
+          <span class="chip" onclick="setExcReason('مشكلة تقنية بالحجز')">مشكلة تقنية</span>
+        </div>
+        <textarea id="excReasonInput" rows="2" placeholder="اكتب سبب الاستثناء..."></textarea>
+
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; margin:10px 0; cursor:pointer;">
+          <input type="checkbox" id="excAllowOverflow" style="width:auto;" checked>
+          تجاوز السعة القصوى / السماح بفترة منتهية (استثناء)
+        </label>
+
+        <button id="excSubmitBtn" class="btn-amber" style="width:100%;" onclick="submitExceptionalBooking()">⭐ إصدار تذكرة الحجز الاستثنائي</button>
+      </div>
+
+      <div id="excResultBox" class="hidden" style="margin-top:12px;"></div>
+      <div id="excError" class="sys-alert hidden"></div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل مستخدم (SUPER_ADMIN فقط) -->
+  <div id="userModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeUserModal()">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="userModalTitle">➕ إضافة مستخدم جديد</h3>
+        <button class="btn-gray btn-sm" onclick="closeUserModal()">✕ إغلاق</button>
+      </div>
+
+      <label class="field-lbl">اسم المستخدم (بدون مسافات):</label>
+      <input type="text" id="umUsername" placeholder="مثال: security1" style="direction:ltr;">
+
+      <label class="field-lbl" id="umPassLabel">كلمة المرور:</label>
+      <input type="text" id="umPassword" placeholder="أدخل كلمة المرور" style="direction:ltr;">
+
+      <label class="field-lbl">الاسم الكامل (يظهر في التقارير):</label>
+      <input type="text" id="umFullName" placeholder="مثال: أحمد محمد - بوابة 1">
+
+      <label class="field-lbl">الدور / الصلاحية:</label>
+      <select id="umRole">
+        <option value="SECURITY">موظف أمن / البوابة (مسح QR + دخول/خروج فقط)</option>
+        <option value="ADMIN">إدارة / شؤون الطلاب (حجز استثنائي + كل التقارير + مسح QR)</option>
+        <option value="SUPER_ADMIN">سوبر أدمن (صلاحية كاملة + إدارة المستخدمين + السعة)</option>
+      </select>
+
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; margin:12px 0; cursor:pointer;">
+        <input type="checkbox" id="umActive" style="width:auto;" checked>
+        الحساب مفعّل (Active)
+      </label>
+
+      <button id="umSaveBtn" class="btn-green" style="width:100%;" onclick="submitSaveUser()">حفظ المستخدم ✅</button>
+      <div id="umError" class="sys-alert hidden"></div>
     </div>
   </div>
 
@@ -771,10 +872,9 @@
   </div>
 
   <script>
-    // ================== الإعداد الوحيد المطلوب ==================
-    // الصق هنا رابط /exec الخاص بـ Google Apps Script (Code.gs)
+    // ================== رابط الـ API الخاص بـ Google Apps Script ==================
     var API_URL = "https://script.google.com/macros/s/AKfycbwShbBIkIRiBG6dFkbBoArUbg5QPmvSYN9du18Hxk_O1apKOkcXj0zifEGTcrwd_EVr/exec";
-    // ============================================================
+    // ==============================================================================
 
     var SITE_URL = (window.location.protocol.indexOf("http") === 0)
       ? (window.location.origin + window.location.pathname).replace(/index\.html$/i, "")
@@ -795,21 +895,16 @@
     var adminUser = "";
     var adminPass = "";
     var adminRole = "";
-    var dashData = { bookings: [], slots: [], todayStr: "" };
+    var dashData = { bookings: [], slots: [], users: [], todayStr: "" };
     var activeModalRef = "";
+    var excStudentQuery = "";
+    var userModalIsEdit = false;
 
     var adminQrInstance = null;
     var adminScannerRunning = false;
     var adminScanBusy = false;
 
-    /* ========== الاتصال بالـ API (Google Apps Script) ========== */
-
     function apiCall(action, payload, onSuccess, onError) {
-      if (!API_URL || API_URL.indexOf("PUT_YOUR_") === 0) {
-        var cfgMsg = "لم يتم ضبط رابط API_URL داخل ملف index.html بعد.";
-        if (onSuccess) onSuccess({ success: false, message: cfgMsg });
-        return;
-      }
       var body = Object.assign({ action: action }, payload || {});
       fetch(API_URL, {
         method: "POST",
@@ -821,18 +916,26 @@
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         return resp.json();
       })
-      .then(function(data) {
-        if (onSuccess) onSuccess(data);
-      })
-      .catch(function(err) {
-        if (onError) onError(err);
-      });
+      .then(function(data) { if (onSuccess) onSuccess(data); })
+      .catch(function(err) { if (onError) onError(err); });
     }
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, function(c) {
         return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
       });
+    }
+
+    function roleArabicLabel(role) {
+      if (role === "SUPER_ADMIN") return "سوبر أدمن";
+      if (role === "ADMIN") return "شؤون الطلاب";
+      return "أمن / البوابة";
+    }
+
+    function roleBadgeHtml(role) {
+      if (role === "SUPER_ADMIN") return '<span class="badge r-super">سوبر أدمن (SUPER_ADMIN)</span>';
+      if (role === "ADMIN") return '<span class="badge r-admin">شؤون الطلاب (ADMIN)</span>';
+      return '<span class="badge r-sec">أمن / البوابة (SECURITY)</span>';
     }
 
     function toEnglishDigits(s) {
@@ -842,17 +945,9 @@
         .replace(/\D/g, "");
     }
 
-    function getSavedStaffToken() {
-      try { return localStorage.getItem(STAFF_TOKEN_KEY) || ""; } catch (e) { return ""; }
-    }
-    function saveStaffToken(tok) {
-      try { localStorage.setItem(STAFF_TOKEN_KEY, tok); } catch (e) {}
-    }
-    function clearStaffToken() {
-      try { localStorage.removeItem(STAFF_TOKEN_KEY); } catch (e) {}
-    }
-
-    /* ========== التبديل بين بوابة الطلاب ولوحة الإدارة ========== */
+    function getSavedStaffToken() { try { return localStorage.getItem(STAFF_TOKEN_KEY) || ""; } catch (e) { return ""; } }
+    function saveStaffToken(tok) { try { localStorage.setItem(STAFF_TOKEN_KEY, tok); } catch (e) {} }
+    function clearStaffToken() { try { localStorage.removeItem(STAFF_TOKEN_KEY); } catch (e) {} }
 
     function openAdminMode() {
       document.body.className = "mode-admin";
@@ -893,42 +988,24 @@
       document.getElementById('copyShareMsg').classList.add('hidden');
       document.getElementById('shareQrModal').classList.remove('hidden');
     }
-    function closeShareQrModal() {
-      document.getElementById('shareQrModal').classList.add('hidden');
-    }
+    function closeShareQrModal() { document.getElementById('shareQrModal').classList.add('hidden'); }
     function copyPortalUrl() {
       var input = document.getElementById('shareUrlInput');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(input.value).then(function() {
-          document.getElementById('copyShareMsg').classList.remove('hidden');
-        });
+        navigator.clipboard.writeText(input.value).then(function() { document.getElementById('copyShareMsg').classList.remove('hidden'); });
       } else {
-        input.select();
-        document.execCommand("copy");
+        input.select(); document.execCommand("copy");
         document.getElementById('copyShareMsg').classList.remove('hidden');
       }
     }
 
-    /* ========== أحداث لوحة المفاتيح والبدء ========== */
-
-    document.getElementById('nationalIdInput').addEventListener('input', function(e) {
-      e.target.value = toEnglishDigits(e.target.value).slice(0, 14);
-    });
-    document.getElementById('nationalIdInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') lookupStudent();
-    });
-    document.getElementById('qrStaffPass').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') qrStaffLogin();
-    });
-    document.getElementById('adminUserInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') document.getElementById('adminPassInput').focus();
-    });
-    document.getElementById('adminPassInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') adminLogin();
-    });
-    document.getElementById('manualScanRef').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') manualScanLookup();
-    });
+    document.getElementById('nationalIdInput').addEventListener('input', function(e) { e.target.value = toEnglishDigits(e.target.value).slice(0, 14); });
+    document.getElementById('nationalIdInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') lookupStudent(); });
+    document.getElementById('qrStaffPass').addEventListener('keydown', function(e) { if (e.key === 'Enter') qrStaffLogin(); });
+    document.getElementById('adminUserInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('adminPassInput').focus(); });
+    document.getElementById('adminPassInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') adminLogin(); });
+    document.getElementById('manualScanRef').addEventListener('keydown', function(e) { if (e.key === 'Enter') manualScanLookup(); });
+    document.getElementById('excQueryInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') lookupStudentForExceptional(); });
 
     window.addEventListener('DOMContentLoaded', function() {
       if (VERIFY_REF) {
@@ -947,34 +1024,25 @@
       var errDiv = document.getElementById('errorMsg');
       var btn = document.getElementById('searchBtn');
       errDiv.classList.add('hidden');
-
       if (nid.length !== 14) {
         errDiv.innerText = "⚠️ يرجى كتابة الرقم القومي كاملاً (14 رقم بالبطاقة)";
         errDiv.classList.remove('hidden');
         return;
       }
-
-      btn.innerText = "جاري البحث...";
-      btn.disabled = true;
-
+      btn.innerText = "جاري البحث..."; btn.disabled = true;
       apiCall("checkStudent", { nationalId: nid }, function(res) {
-        btn.innerText = "استعلام ←";
-        btn.disabled = false;
+        btn.innerText = "استعلام ←"; btn.disabled = false;
         if (!res || !res.success) {
-          errDiv.innerText = "❌ " + (res ? res.message : "تعذر الاتصال بالسيرفر، حاول مرة أخرى.");
-          errDiv.classList.remove('hidden');
-          return;
+          errDiv.innerText = "❌ " + (res ? res.message : "تعذر الاتصال بالسيرفر.");
+          errDiv.classList.remove('hidden'); return;
         }
-        currentStudent = res.student;
-        currentNationalId = nid;
+        currentStudent = res.student; currentNationalId = nid;
         document.getElementById('searchCard').classList.add('hidden');
         if (res.alreadyBooked) showTicket(res.student, res.booking, res.oldSystemUrl);
         else setupDaySelector(res.student, res.slots, res.needsFollowUp, res.previousBooking);
       }, function() {
-        btn.innerText = "استعلام ←";
-        btn.disabled = false;
-        errDiv.innerText = "❌ حدث خطأ في الاتصال، يرجى المحاولة مرة أخرى.";
-        errDiv.classList.remove('hidden');
+        btn.innerText = "استعلام ←"; btn.disabled = false;
+        errDiv.innerText = "❌ حدث خطأ في الاتصال، حاول مرة أخرى."; errDiv.classList.remove('hidden');
       });
     }
 
@@ -988,10 +1056,7 @@
         } else {
           var prevDate = document.getElementById('daySelect').value;
           setupDaySelector(res.student, res.slots, res.needsFollowUp, res.previousBooking);
-          if (prevDate) {
-            document.getElementById('daySelect').value = prevDate;
-            onDaySelected();
-          }
+          if (prevDate) { document.getElementById('daySelect').value = prevDate; onDaySelected(); }
         }
       });
     }
@@ -1002,13 +1067,10 @@
       document.getElementById('bookingErrorMsg').classList.add('hidden');
       document.getElementById('stName').innerText = student.name;
       document.getElementById('stCode').innerText = student.id;
-
       if (student.program) {
         document.getElementById('stProg').innerText = student.program;
         document.getElementById('stProgBox').classList.remove('hidden');
-      } else {
-        document.getElementById('stProgBox').classList.add('hidden');
-      }
+      } else { document.getElementById('stProgBox').classList.add('hidden'); }
 
       var fBanner = document.getElementById('followUpBanner');
       if (needsFollowUp && prevBooking) {
@@ -1018,32 +1080,23 @@
           'السبب / الملاحظة: <strong>' + esc(prevBooking.note) + '</strong><br>' +
           'يمكنك الآن اختيار موعد جديد متاح بالأسفل لإصدار تذكرة استكمال.';
         fBanner.classList.remove('hidden');
-      } else {
-        fBanner.classList.add('hidden');
-      }
+      } else { fBanner.classList.add('hidden'); }
 
       var noSlots = document.getElementById('noSlotsMsg');
       var wrap = document.getElementById('dayPickerWrap');
       if (allSlotsData.length === 0) {
         noSlots.innerText = "⚠️ لا توجد فترات متاحة للحجز حالياً، يرجى مراجعة شؤون الطلاب.";
-        noSlots.classList.remove('hidden');
-        wrap.classList.add('hidden');
-        return;
+        noSlots.classList.remove('hidden'); wrap.classList.add('hidden'); return;
       }
-      noSlots.classList.add('hidden');
-      wrap.classList.remove('hidden');
+      noSlots.classList.add('hidden'); wrap.classList.remove('hidden');
 
       var daySelect = document.getElementById('daySelect');
       daySelect.innerHTML = '<option value="">-- اختر اليوم والتاريخ --</option>';
-
       var uniqueDays = [];
       allSlotsData.forEach(function(slot) {
         var key = slot.date + "|" + slot.day;
-        if (!uniqueDays.some(function(d) { return d.key === key; })) {
-          uniqueDays.push({ key: key, date: slot.date, day: slot.day });
-        }
+        if (!uniqueDays.some(function(d) { return d.key === key; })) uniqueDays.push({ key: key, date: slot.date, day: slot.day });
       });
-
       uniqueDays.forEach(function(d) {
         var daySlots = allSlotsData.filter(function(s) { return s.date === d.date; });
         var isDayFull = daySlots.length > 0 && daySlots.every(function(s) { return s.isFull; });
@@ -1060,27 +1113,17 @@
       var container = document.getElementById('slotsContainer');
       var confirmBtn = document.getElementById('confirmBtn');
       var bookErr = document.getElementById('bookingErrorMsg');
-
-      selectedSlotKey = null;
-      confirmBtn.classList.add('hidden');
-      bookErr.classList.add('hidden');
-      container.innerHTML = '';
-
+      selectedSlotKey = null; confirmBtn.classList.add('hidden'); bookErr.classList.add('hidden'); container.innerHTML = '';
       if (!chosenDate) { periodsSec.classList.add('hidden'); return; }
-
       periodsSec.classList.remove('hidden');
-      var daySlots = allSlotsData.filter(function(s) { return s.date === chosenDate; });
-
-      daySlots.forEach(function(slot) {
+      allSlotsData.filter(function(s) { return s.date === chosenDate; }).forEach(function(slot) {
         var div = document.createElement('div');
         div.className = 'slot-card' + (slot.isFull ? ' full' : '');
         if (!slot.isFull) {
           div.onclick = function() {
             document.querySelectorAll('.slot-card').forEach(function(el) { el.classList.remove('selected'); });
-            div.classList.add('selected');
-            selectedSlotKey = slot.slotKey || slot.slotId;
-            bookErr.classList.add('hidden');
-            confirmBtn.classList.remove('hidden');
+            div.classList.add('selected'); selectedSlotKey = slot.slotKey || slot.slotId;
+            bookErr.classList.add('hidden'); confirmBtn.classList.remove('hidden');
           };
         }
         div.innerHTML =
@@ -1096,15 +1139,11 @@
       if (!selectedSlotKey || !currentNationalId) return;
       var btn = document.getElementById('confirmBtn');
       var bookErr = document.getElementById('bookingErrorMsg');
-      bookErr.classList.add('hidden');
-      btn.innerText = "جاري تأكيد الحجز...";
-      btn.disabled = true;
-
+      bookErr.classList.add('hidden'); btn.innerText = "جاري تأكيد الحجز..."; btn.disabled = true;
       apiCall("confirmBooking", { nationalId: currentNationalId, slotKey: selectedSlotKey }, function(res) {
-        btn.innerText = "تأكيد حجز الموعد ✅";
-        btn.disabled = false;
+        btn.innerText = "تأكيد حجز الموعد ✅"; btn.disabled = false;
         if (!res || !res.success) {
-          bookErr.innerText = "⚠️ " + (res ? res.message : "النظام مشغول حالياً، اضغط تأكيد مرة أخرى.");
+          bookErr.innerText = "⚠️ " + (res ? res.message : "النظام مشغول حالياً.");
           bookErr.classList.remove('hidden');
           if (res && (res.slotFull || res.alreadyBooked)) refreshSlotsAfterError();
           return;
@@ -1112,10 +1151,8 @@
         document.getElementById('slotsCard').classList.add('hidden');
         showTicket(currentStudent, res.booking, res.oldSystemUrl);
       }, function() {
-        btn.innerText = "تأكيد حجز الموعد ✅";
-        btn.disabled = false;
-        bookErr.innerText = "⚠️ حدث انقطاع بسيط في الاتصال، اضغط تأكيد مرة أخرى.";
-        bookErr.classList.remove('hidden');
+        btn.innerText = "تأكيد حجز الموعد ✅"; btn.disabled = false;
+        bookErr.innerText = "⚠️ حدث انقطاع بسيط، اضغط تأكيد مرة أخرى."; bookErr.classList.remove('hidden');
       });
     }
 
@@ -1126,14 +1163,10 @@
       document.getElementById('tName').innerText = student.name;
       document.getElementById('tProg').innerText = student.program || "";
       document.getElementById('tIdNum').innerText = student.id;
-
       if (student.maskedNid) {
         document.getElementById('tMaskedNid').innerText = student.maskedNid;
         document.getElementById('tMaskedNidWrap').classList.remove('hidden');
-      } else {
-        document.getElementById('tMaskedNidWrap').classList.add('hidden');
-      }
-
+      } else { document.getElementById('tMaskedNidWrap').classList.add('hidden'); }
       document.getElementById('tDate').innerText = booking.day + " (" + booking.date + ")";
       document.getElementById('tTime').innerText = booking.time;
       document.getElementById('oldSysLink').href = oldUrl || "https://www.student.ohins.edu.eg/Default.aspx";
@@ -1142,9 +1175,7 @@
         document.getElementById('tExpectedTime').innerText = booking.expectedTime;
         document.getElementById('tArriveByTime').innerText = booking.arriveByTime || "--";
         document.getElementById('tEstGrid').classList.remove('hidden');
-      } else {
-        document.getElementById('tEstGrid').classList.add('hidden');
-      }
+      } else { document.getElementById('tEstGrid').classList.add('hidden'); }
 
       var strip = document.getElementById('tStatusStrip');
       if (booking.status === "COMPLETED") {
@@ -1156,17 +1187,13 @@
       } else if (booking.isMissed) {
         strip.innerText = "⛔ انتهى وقت هذا الموعد — يُرجى مراجعة شؤون الطلاب لإعادة الجدولة";
         strip.className = "status-strip strip-red";
-      } else {
-        strip.classList.add('hidden');
-      }
+      } else { strip.classList.add('hidden'); }
 
       var noteBox = document.getElementById('tNoteBox');
       if (booking.note) {
         noteBox.innerHTML = '<strong>ملاحظة:</strong> ' + esc(booking.note);
         noteBox.classList.remove('hidden');
-      } else {
-        noteBox.classList.add('hidden');
-      }
+      } else { noteBox.classList.add('hidden'); }
 
       var verifyLink = (SITE_URL || window.location.href.split("?")[0]) + "?ref=" + encodeURIComponent(refStr);
       document.getElementById('tQrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(verifyLink);
@@ -1181,16 +1208,11 @@
         document.getElementById('tQueueNum').innerText = qNum;
         document.getElementById('tQueueSub').innerText = booking.maxCap ? ("النداء الآلي • من " + booking.maxCap) : "النداء الآلي";
         queueBox.classList.remove('hidden');
-      } else {
-        queueBox.classList.add('hidden');
-      }
+      } else { queueBox.classList.add('hidden'); }
     }
 
     function resetStudentAll() {
-      currentStudent = null;
-      currentNationalId = "";
-      allSlotsData = [];
-      selectedSlotKey = null;
+      currentStudent = null; currentNationalId = ""; allSlotsData = []; selectedSlotKey = null;
       document.getElementById('nationalIdInput').value = '';
       document.getElementById('daySelect').innerHTML = '<option value="">-- اختر اليوم والتاريخ --</option>';
       document.getElementById('slotsContainer').innerHTML = '';
@@ -1205,7 +1227,7 @@
       document.getElementById('searchCard').classList.remove('hidden');
     }
 
-    /* ========== منطق التحقق بالـ QR وموظف البوابة ========== */
+    /* ========== التحقق بالـ QR العام + موظف البوابة ========== */
 
     function loadVerifyScreen() {
       apiCall("verifyRef", { ref: VERIFY_REF, token: getSavedStaffToken() }, function(res) {
@@ -1235,6 +1257,8 @@
         document.getElementById('toggleStaffLoginBtn').classList.add('hidden');
         document.getElementById('staffLoginBox').classList.add('hidden');
         document.getElementById('qrStaffName').innerText = res.staff.fullName;
+        document.getElementById('qrStaffRole').innerText = roleArabicLabel(res.staff.role);
+        document.getElementById('qrStaffNote').classList.toggle('hidden', res.staff.role === "SECURITY");
         document.getElementById('staffActionPanel').classList.remove('hidden');
       } else {
         currentStaff = null;
@@ -1254,9 +1278,9 @@
           verifyCard.style.background = "#fef2f2";
         } else if (b.status === "CHECKED_IN") {
           icon.innerText = "✅";
-          title.innerText = "تم تسجيل حضور الطالب";
+          title.innerText = "تم تسجيل دخول الطالب";
           title.style.color = "#059669";
-          msg.innerText = "وقت الحضور المسجل: " + (b.checkInTime || "مسجل") + (b.punctuality ? " — " + b.punctuality : "");
+          msg.innerText = "وقت الدخول المسجل: " + (b.checkInTime || "مسجل") + (b.punctuality ? " — " + b.punctuality : "");
         } else if (b.status === "NEEDS_FOLLOWUP") {
           icon.innerText = "🔄";
           title.innerText = "تذكرة قيد الاستكمال";
@@ -1273,17 +1297,13 @@
           document.getElementById('vQueueNum').innerText = b.queueNum;
           document.getElementById('vQueueSub').innerText = b.maxCap ? ("النداء الآلي • من " + b.maxCap) : "النداء الآلي";
           vQBox.classList.remove('hidden');
-        } else {
-          vQBox.classList.add('hidden');
-        }
+        } else { vQBox.classList.add('hidden'); }
 
         if (b.expectedTime) {
           document.getElementById('vExpectedTime').innerText = b.expectedTime;
           document.getElementById('vArriveByTime').innerText = b.arriveByTime || "--";
           vEstGrid.classList.remove('hidden');
-        } else {
-          vEstGrid.classList.add('hidden');
-        }
+        } else { vEstGrid.classList.add('hidden'); }
 
         if (b.status === "COMPLETED") {
           pStrip.innerText = "🚫 ممنوع الدخول — تم إنهاء الخدمة لهذه التذكرة مسبقاً";
@@ -1295,9 +1315,7 @@
         } else if (b.punctuality) {
           pStrip.innerText = "الالتزام المسجل: " + b.punctuality;
           pStrip.className = "status-strip " + (b.punctuality.indexOf("في الموعد") !== -1 ? "strip-ok" : (b.punctuality.indexOf("مبكراً") !== -1 || b.punctuality.indexOf("متأخر") !== -1 ? "strip-warn" : "strip-red"));
-        } else {
-          pStrip.classList.add('hidden');
-        }
+        } else { pStrip.classList.add('hidden'); }
 
         document.getElementById('vRef').innerText = b.ref;
         document.getElementById('vName').innerText = b.name;
@@ -1305,32 +1323,24 @@
         document.getElementById('vDate').innerText = b.day + " (" + b.date + ")";
         document.getElementById('vTime').innerText = b.time;
 
-        if (res.staff && b.note) {
+        if (res.staff && b.note && res.staff.role !== "SECURITY") {
           document.getElementById('vNote').innerText = b.note;
           document.getElementById('vNoteRow').classList.remove('hidden');
-        } else {
-          document.getElementById('vNoteRow').classList.add('hidden');
-        }
+        } else { document.getElementById('vNoteRow').classList.add('hidden'); }
+
         if (res.staff && b.handledBy) {
           document.getElementById('vStaff').innerText = b.handledBy;
           document.getElementById('vStaffRow').classList.remove('hidden');
-        } else {
-          document.getElementById('vStaffRow').classList.add('hidden');
-        }
+        } else { document.getElementById('vStaffRow').classList.add('hidden'); }
 
         details.classList.remove('hidden');
         renderStaffActionButtons(b);
       } else {
-        icon.innerText = "❌";
-        title.innerText = "تذكرة غير صالحة";
-        title.style.color = "#dc2626";
+        icon.innerText = "❌"; title.innerText = "تذكرة غير صالحة"; title.style.color = "#dc2626";
         msg.innerText = (res && res.message) ? res.message : "لم يتم العثور على هذه التذكرة.";
-        verifyCard.style.border = "2px solid #dc2626";
-        verifyCard.style.background = "#fef2f2";
-        details.classList.add('hidden');
-        vQBox.classList.add('hidden');
-        vEstGrid.classList.add('hidden');
-        pStrip.classList.add('hidden');
+        verifyCard.style.border = "2px solid #dc2626"; verifyCard.style.background = "#fef2f2";
+        details.classList.add('hidden'); vQBox.classList.add('hidden');
+        vEstGrid.classList.add('hidden'); pStrip.classList.add('hidden');
         document.getElementById('qrStaffButtons').innerHTML = '';
       }
     }
@@ -1340,22 +1350,23 @@
       wrap.innerHTML = "";
       if (!currentStaff) return;
 
-      if (b.status === "BOOKED" || b.status === "NEEDS_FOLLOWUP") {
-        wrap.innerHTML =
-          '<button class="btn-green" style="width:100%;" onclick="doQrStaffAction(\'CHECKED_IN\', this)">✅ تأكيد حضور الطالب الآن</button>' +
-          '<button class="btn-purple" style="width:100%;" onclick="doQrStaffAction(\'NEEDS_FOLLOWUP\', this)">🔄 لم يُكمل (تسجيل ملاحظة استكمال)</button>';
+      var isSec = currentStaff.role === "SECURITY";
+      if (b.status === "BOOKED") {
+        wrap.innerHTML = '<button class="btn-green" style="width:100%;" onclick="doQrStaffAction(\'CHECKED_IN\', this)">✅ تسجيل دخول الطالب</button>' +
+          (isSec ? '' : '<button class="btn-purple" style="width:100%;" onclick="doQrStaffAction(\'NEEDS_FOLLOWUP\', this)">🔄 لم يُكمل (ملاحظة استكمال)</button>');
       } else if (b.status === "CHECKED_IN") {
-        wrap.innerHTML =
-          '<button class="btn-green" style="width:100%; background:#047857;" onclick="doQrStaffAction(\'COMPLETED\', this)">🏁 إنهاء الخدمة بالكامل</button>' +
-          '<button class="btn-purple" style="width:100%;" onclick="doQrStaffAction(\'NEEDS_FOLLOWUP\', this)">🔄 لم يُكمل (إتاحة استكمال)</button>';
+        wrap.innerHTML = '<button class="btn-rose" style="width:100%;" onclick="doQrStaffAction(\'COMPLETED\', this)">🚪 تسجيل خروج نهائي (إنهاء الخدمة)</button>' +
+          (isSec ? '' : '<button class="btn-purple" style="width:100%;" onclick="doQrStaffAction(\'NEEDS_FOLLOWUP\', this)">🔄 لم يُكمل (إتاحة استكمال)</button>');
+      } else if (b.status === "NEEDS_FOLLOWUP") {
+        wrap.innerHTML = isSec
+          ? '<div class="followup-banner" style="margin:0;">🔄 تذكرة قيد الاستكمال — يُرجى توجيه الطالب لشؤون الطلاب.</div>'
+          : '<button class="btn-green" style="width:100%;" onclick="doQrStaffAction(\'CHECKED_IN\', this)">✅ تأكيد حضور الطالب</button>';
       } else if (b.status === "COMPLETED") {
         wrap.innerHTML = '<div class="sys-alert" style="margin:0;">⛔ الطالب أنهى خدمته بالفعل — غير مسموح له بالدخول مرة أخرى.</div>';
       }
     }
 
-    function toggleStaffLoginBox() {
-      document.getElementById('staffLoginBox').classList.toggle('hidden');
-    }
+    function toggleStaffLoginBox() { document.getElementById('staffLoginBox').classList.toggle('hidden'); }
 
     function qrStaffLogin() {
       var u = document.getElementById('qrStaffUser').value.trim();
@@ -1363,33 +1374,22 @@
       var btn = document.getElementById('qrStaffLoginBtn');
       var err = document.getElementById('qrStaffLoginErr');
       err.classList.add('hidden');
-      if (!u || !p) {
-        err.innerText = "أدخل اسم المستخدم وكلمة المرور.";
-        err.classList.remove('hidden');
-        return;
-      }
+      if (!u || !p) { err.innerText = "أدخل اسم المستخدم وكلمة المرور."; err.classList.remove('hidden'); return; }
       btn.disabled = true; btn.innerText = "جاري التحقق...";
       apiCall("staffLogin", { username: u, password: p }, function(res) {
-        btn.disabled = false; btn.innerText = "دخول وتفعيل تسجيل الحضور ←";
-        if (!res || !res.success) {
-          err.innerText = res ? res.message : "فشل الدخول.";
-          err.classList.remove('hidden');
-          return;
-        }
-        saveStaffToken(res.token);
-        document.getElementById('qrStaffPass').value = "";
+        btn.disabled = false; btn.innerText = "دخول وتفعيل تسجيل الدخول/الخروج ←";
+        if (!res || !res.success) { err.innerText = res ? res.message : "فشل الدخول."; err.classList.remove('hidden'); return; }
+        saveStaffToken(res.token); document.getElementById('qrStaffPass').value = "";
         loadVerifyScreen();
       }, function() {
-        btn.disabled = false; btn.innerText = "دخول وتفعيل تسجيل الحضور ←";
-        err.innerText = "تعذر الاتصال بالسيرفر.";
-        err.classList.remove('hidden');
+        btn.disabled = false; btn.innerText = "دخول وتفعيل تسجيل الدخول/الخروج ←";
+        err.innerText = "تعذر الاتصال بالسيرفر."; err.classList.remove('hidden');
       });
     }
 
     function qrStaffLogout() {
       var tok = getSavedStaffToken();
-      clearStaffToken();
-      currentStaff = null;
+      clearStaffToken(); currentStaff = null;
       document.getElementById('staffActionPanel').classList.add('hidden');
       document.getElementById('toggleStaffLoginBtn').classList.remove('hidden');
       if (tok) apiCall("staffLogout", { token: tok });
@@ -1397,24 +1397,18 @@
     }
 
     function doQrStaffAction(newStatus, btn) {
+      if (newStatus === "COMPLETED" && !confirm("هل أنهى الطالب خدمته فعلاً ولا يُسمح له بالعودة بنفس التذكرة؟")) return;
       var tok = getSavedStaffToken();
       if (!tok) { qrStaffLogout(); return; }
       var note = document.getElementById('qrStaffNote').value.trim();
       var fb = document.getElementById('qrStaffFeedback');
       fb.className = "hidden";
-
-      var allBtns = document.querySelectorAll('#qrStaffButtons button');
-      allBtns.forEach(function(x) { x.disabled = true; });
+      document.querySelectorAll('#qrStaffButtons button').forEach(function(x) { x.disabled = true; });
       if (btn) btn.innerText = "جاري الحفظ...";
 
       apiCall("staffAction", { token: tok, ref: VERIFY_REF, status: newStatus, note: note }, function(res) {
         if (!res || !res.success) {
-          allBtns.forEach(function(x) { x.disabled = false; });
-          if (res && res.authExpired) {
-            qrStaffLogout();
-            alert(res.message);
-            return;
-          }
+          if (res && res.authExpired) { qrStaffLogout(); alert(res.message); return; }
           fb.innerText = "⚠️ " + (res ? res.message : "تعذر تنفيذ الإجراء.");
           fb.className = "sys-alert";
           loadVerifyScreen();
@@ -1423,21 +1417,19 @@
         document.getElementById('qrStaffNote').value = "";
         renderVerifyResponse(res);
         fb.innerText = newStatus === "CHECKED_IN"
-          ? "✅ تم تسجيل حضور الطالب بنجاح!"
-          : (newStatus === "COMPLETED" ? "🏁 تم إنهاء الخدمة بنجاح!" : "🔄 تم حفظ حالة الاستكمال بنجاح!");
+          ? "✅ تم تسجيل دخول الطالب بنجاح!"
+          : (newStatus === "COMPLETED" ? "🚪 تم تسجيل الخروج النهائي وإنهاء الخدمة!" : "🔄 تم حفظ حالة الاستكمال!");
         fb.className = "sys-ok";
       }, function() {
-        allBtns.forEach(function(x) { x.disabled = false; });
-        fb.innerText = "⚠️ تعذر الاتصال بالسيرفر.";
-        fb.className = "sys-alert";
+        fb.innerText = "⚠️ تعذر الاتصال بالسيرفر."; fb.className = "sys-alert";
+        loadVerifyScreen();
       });
     }
 
-    /* ========== منطق لوحة الإدارة والتقارير ========== */
+    /* ========== منطق لوحة الإدارة والأمن ========== */
 
-    function canManageSlots() {
-      return adminRole === "SUPER_ADMIN" || adminRole === "ADMIN";
-    }
+    function isSuperAdmin() { return adminRole === "SUPER_ADMIN"; }
+    function isSecurityOnly() { return adminRole === "SECURITY"; }
 
     function statusArabicLabel(b) {
       if (b.status === "COMPLETED") return "أتم التسجيل";
@@ -1449,69 +1441,93 @@
       return "محجوز";
     }
 
+    function applyRoleUI() {
+      var isSec = isSecurityOnly();
+      var isSup = isSuperAdmin();
+
+      document.getElementById('adminHeaderTitle').innerText = isSec
+        ? "🛡️ بوابة الأمن — مسح تذاكر OHI"
+        : "📊 لوحة إدارة مواعيد التسجيل - OHI";
+      document.getElementById('adminHeaderSub').innerText = isSec
+        ? "مسح QR بالكاميرا • تسجيل دخول وخروج الطالب فقط"
+        : (isSup ? "صلاحية كاملة • إدارة المستخدمين • السعة • الحجز الاستثنائي • التقارير" : "كشف الطلاب • الحجز الاستثنائي • مسح QR • كل التقارير");
+
+      document.getElementById('hdrExcBtn').classList.toggle('hidden', isSec);
+      document.getElementById('hdrScanBtn').classList.toggle('hidden', isSec);
+      document.getElementById('hdrShareBtn').classList.toggle('hidden', isSec);
+      document.getElementById('hdrRefreshBtn').classList.toggle('hidden', isSec);
+      document.getElementById('hdrPrintBtn').classList.toggle('hidden', isSec);
+      document.getElementById('hdrExcelBtn').classList.toggle('hidden', isSec);
+
+      document.getElementById('adminStatsGrid').classList.toggle('hidden', isSec);
+      document.getElementById('adminTabsBar').classList.toggle('hidden', isSec);
+      document.getElementById('tabSlotsBtn').classList.toggle('hidden', !isSup);
+      document.getElementById('tabUsersBtn').classList.toggle('hidden', !isSup);
+
+      if (isSec) {
+        document.getElementById('scannerHintText').innerText = "وجّه الكاميرا نحو رمز QR الخاص بالطالب لتسجيل الدخول أو الخروج النهائي.";
+        switchTab('scanner', true);
+      } else {
+        document.getElementById('scannerHintText').innerText = "وجّه الكاميرا نحو رمز الـ QR الخاص بالطالب لفحص التذكرة وتسجيل الحضور أو إنهاء الخدمة.";
+      }
+    }
+
     function adminLogin() {
       var u = document.getElementById('adminUserInput').value.trim();
       var p = document.getElementById('adminPassInput').value.trim();
       var err = document.getElementById('adminLoginErr'), btn = document.getElementById('adminLoginBtn');
       err.classList.add('hidden');
-      if (!u || !p) {
-        err.innerText = "يرجى إدخال اسم المستخدم وكلمة المرور.";
-        err.classList.remove('hidden');
-        return;
-      }
+      if (!u || !p) { err.innerText = "يرجى إدخال اسم المستخدم وكلمة المرور."; err.classList.remove('hidden'); return; }
       btn.innerText = "جاري التحقق..."; btn.disabled = true;
 
       apiCall("adminDashboard", { username: u, password: p }, function(res) {
         btn.innerText = "دخول للوحة التحكم ←"; btn.disabled = false;
-        if (!res || !res.success) {
-          err.innerText = res ? res.message : "تعذر الدخول";
-          err.classList.remove('hidden');
-          return;
-        }
-        adminUser = u;
-        adminPass = p;
+        if (!res || !res.success) { err.innerText = res ? res.message : "تعذر الدخول"; err.classList.remove('hidden'); return; }
+        adminUser = u; adminPass = p;
         document.getElementById('adminLoginView').classList.add('hidden');
         document.getElementById('adminDashboardView').classList.remove('hidden');
-        loadDashboardRes(res);
+        loadDashboardRes(res, true);
       }, function() {
         btn.innerText = "دخول للوحة التحكم ←"; btn.disabled = false;
-        err.innerText = "تعذر الاتصال بالسيرفر، حاول مرة أخرى.";
-        err.classList.remove('hidden');
+        err.innerText = "تعذر الاتصال بالسيرفر، حاول مرة أخرى."; err.classList.remove('hidden');
       });
     }
 
     function logoutAdmin() {
       stopAdminScanner();
-      adminUser = "";
-      adminPass = "";
-      adminRole = "";
-      dashData = { bookings: [], slots: [], todayStr: "" };
+      adminUser = ""; adminPass = ""; adminRole = "";
+      dashData = { bookings: [], slots: [], users: [], todayStr: "" };
       document.getElementById('adminPassInput').value = "";
+      document.getElementById('scanResultBox').className = "hidden";
+      document.getElementById('manualScanRef').value = "";
       document.getElementById('adminDashboardView').classList.add('hidden');
       document.getElementById('adminLoginView').classList.remove('hidden');
     }
 
     function refreshData() {
       if (!adminUser || !adminPass) return;
-      var btn = document.getElementById('refreshBtn');
+      var btn = document.getElementById('hdrRefreshBtn');
       btn.innerText = "جاري التحديث..."; btn.disabled = true;
       apiCall("adminDashboard", { username: adminUser, password: adminPass }, function(res) {
         btn.innerText = "تحديث 🔄"; btn.disabled = false;
-        if (res && res.success) loadDashboardRes(res);
+        if (res && res.success) loadDashboardRes(res, false);
         else alert(res ? res.message : "تعذر تحديث البيانات.");
       }, function() {
         btn.innerText = "تحديث 🔄"; btn.disabled = false;
-        alert("تعذر تحديث البيانات، حاول مرة أخرى.");
+        alert("تعذر تحديث البيانات.");
       });
     }
 
-    function loadDashboardRes(res) {
+    function loadDashboardRes(res, isFirstLogin) {
       dashData = res;
       if (res.admin) {
-        adminRole = String(res.admin.role || "STAFF").toUpperCase();
+        adminRole = String(res.admin.role || "SECURITY").toUpperCase();
         document.getElementById('loggedAdminName').innerText = res.admin.fullName;
-        document.getElementById('loggedAdminRole').innerText = adminRole;
+        document.getElementById('loggedAdminRoleAr').innerText = roleArabicLabel(adminRole);
       }
+
+      if (isFirstLogin) applyRoleUI();
+      if (isSecurityOnly()) return;
 
       var active = 0, onTime = 0, offTime = 0, followUp = 0, noShow = 0, done = 0;
       var dates = [], periods = [];
@@ -1539,8 +1555,7 @@
       fDate.innerHTML = '<option value="">كل الأيام</option>';
       dates.sort().forEach(function(d) {
         var opt = document.createElement('option');
-        opt.value = d;
-        opt.textContent = d + (d === res.todayStr ? " (اليوم)" : "");
+        opt.value = d; opt.textContent = d + (d === res.todayStr ? " (اليوم)" : "");
         fDate.appendChild(opt);
       });
       fDate.value = prevD;
@@ -1549,14 +1564,17 @@
       fPer.innerHTML = '<option value="">كل الفترات</option>';
       periods.forEach(function(p) {
         var opt = document.createElement('option');
-        opt.value = p; opt.textContent = p;
-        fPer.appendChild(opt);
+        opt.value = p; opt.textContent = p; fPer.appendChild(opt);
       });
       fPer.value = prevP;
 
       renderBookingsTable();
       renderReportsSection();
-      renderSlotsTable();
+      if (isSuperAdmin()) {
+        renderSlotsTable();
+        renderUsersTable();
+      }
+      if (isFirstLogin) switchTab('bookings');
     }
 
     function getFilteredBookings() {
@@ -1571,8 +1589,9 @@
         if (fp && b.time !== fp) return false;
 
         if (fs === "ACTIVE" && (b.status === "CANCELLED" || b.status === "RESCHEDULED")) return false;
+        else if (fs === "EXCEPTIONAL" && !b.isExceptional) return false;
         else if (fs === "NO_SHOW" && !b.isNoShow) return false;
-        else if (fs && fs !== "ACTIVE" && fs !== "NO_SHOW" && b.status !== fs) return false;
+        else if (fs && fs !== "ACTIVE" && fs !== "NO_SHOW" && fs !== "EXCEPTIONAL" && b.status !== fs) return false;
 
         if (fpn === "WRONG_DAY" && b.punctualityCode !== "WRONG_DAY" && b.punctualityCode !== "EARLY_DAY") return false;
         else if (fpn && fpn !== "WRONG_DAY" && b.punctualityCode !== fpn) return false;
@@ -1586,13 +1605,15 @@
     }
 
     function renderStatusBadge(b) {
-      if (b.status === "COMPLETED") return '<span class="badge b-done">أتم التسجيل 🏁</span>';
-      if (b.status === "CHECKED_IN") return '<span class="badge b-checked">حضر ✅</span>';
-      if (b.status === "NEEDS_FOLLOWUP") return '<span class="badge b-followup">استكمال 🔄</span>';
-      if (b.status === "RESCHEDULED") return '<span class="badge b-moved">تم النقل ↪️</span>';
-      if (b.status === "CANCELLED") return '<span class="badge b-cancel">ملغي ❌</span>';
-      if (b.isNoShow) return '<span class="badge b-noshow">لم يحضر ⛔</span>';
-      return '<span class="badge b-booked">محجوز</span>';
+      var excTag = b.isExceptional ? ' <span class="badge b-exc">⭐ استثناء</span>' : '';
+      var main = '<span class="badge b-booked">محجوز</span>';
+      if (b.status === "COMPLETED") main = '<span class="badge b-done">أتم التسجيل 🏁</span>';
+      else if (b.status === "CHECKED_IN") main = '<span class="badge b-checked">حضر ✅</span>';
+      else if (b.status === "NEEDS_FOLLOWUP") main = '<span class="badge b-followup">استكمال 🔄</span>';
+      else if (b.status === "RESCHEDULED") main = '<span class="badge b-moved">تم النقل ↪️</span>';
+      else if (b.status === "CANCELLED") main = '<span class="badge b-cancel">ملغي ❌</span>';
+      else if (b.isNoShow) main = '<span class="badge b-noshow">لم يحضر ⛔</span>';
+      return main + excTag;
     }
 
     function renderPunctualityCell(b) {
@@ -1603,11 +1624,8 @@
         else if (b.punctualityCode === "LATE") cls = "p-late";
         else if (b.punctualityCode === "WRONG_DAY" || b.punctualityCode === "EARLY_DAY") cls = "p-wrong";
         html += '<span class="badge ' + cls + '">' + esc(b.punctualityLabel) + '</span>';
-      } else if (b.isNoShow) {
-        html += '<span class="badge b-noshow">فات الموعد</span>';
-      } else {
-        html += '<span style="color:#94a3b8; font-size:11px;">—</span>';
-      }
+      } else if (b.isNoShow) html += '<span class="badge b-noshow">فات الموعد</span>';
+      else html += '<span style="color:#94a3b8; font-size:11px;">—</span>';
       if (b.checkInTime) html += '<span class="time-sub">' + esc(b.checkInTime) + '</span>';
       if (b.handledBy) html += '<span class="staff-sub">👤 ' + esc(b.handledBy) + '</span>';
       return html;
@@ -1617,7 +1635,6 @@
       var list = getFilteredBookings();
       var tbody = document.getElementById('bookingsTbody');
       tbody.innerHTML = "";
-
       var fd = document.getElementById('filterDate').value || "جميع الأيام";
       var fp = document.getElementById('filterPeriod').value || "جميع الفترات";
       document.getElementById('printSubTitle').innerText = "كشف حضور التسجيل والنداء الآلي بالحسابات — " + fd + " (" + fp + ")";
@@ -1631,7 +1648,6 @@
       list.forEach(function(b, idx) {
         var safeRef = esc(b.ref);
         var btns = "";
-
         if (b.status === "BOOKED") {
           btns += '<button class="btn-green btn-sm" data-action="status" data-status="CHECKED_IN" data-ref="' + safeRef + '">تأكيد حضور</button>';
           btns += '<button class="btn-purple btn-sm" data-action="modal" data-ref="' + safeRef + '">استكمال / نقل</button>';
@@ -1683,34 +1699,23 @@
       var ref = btn.getAttribute('data-ref');
       if (action === 'modal') openFollowUpModal(ref);
       else if (action === 'cancel') {
-        if (confirm("هل أنت متأكد من إلغاء التذكرة " + ref + " وإتاحة رقمها ومكانها لطالب آخر؟")) {
-          setStatus(ref, "CANCELLED", btn);
-        }
-      } else if (action === 'status') {
-        setStatus(ref, btn.getAttribute('data-status'), btn);
-      }
+        if (confirm("هل أنت متأكد من إلغاء التذكرة " + ref + " وإتاحة رقمها ومكانها لطالب آخر؟")) setStatus(ref, "CANCELLED", btn);
+      } else if (action === 'status') setStatus(ref, btn.getAttribute('data-status'), btn);
     });
 
-    /* ========== ماسح QR بالكاميرا داخل لوحة الأدمن ========== */
+    /* ========== ماسح QR بالكاميرا ========== */
 
-    function openAdminScannerTab() {
-      switchTab('scanner', true);
-      window.scrollTo(0, 0);
-    }
+    function openAdminScannerTab() { switchTab('scanner', true); window.scrollTo(0, 0); }
 
     function playScanBeep() {
       try {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         var ctx = new AC();
-        var osc = ctx.createOscillator();
-        var g = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 880;
-        g.gain.value = 0.08;
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = 880; g.gain.value = 0.08;
         osc.connect(g); g.connect(ctx.destination);
-        osc.start();
-        setTimeout(function() { osc.stop(); ctx.close(); }, 130);
+        osc.start(); setTimeout(function() { osc.stop(); ctx.close(); }, 130);
       } catch (e) {}
     }
 
@@ -1728,19 +1733,14 @@
       var err = document.getElementById('scannerStatusErr');
       err.classList.add('hidden');
       if (adminScannerRunning) return;
-
       if (typeof Html5Qrcode === "undefined") {
-        err.innerText = "⚠️ تعذر تحميل مكتبة الكاميرا، تأكد من الاتصال بالإنترنت أو استخدم البحث اليدوي بالأسفل.";
-        err.classList.remove('hidden');
-        return;
+        err.innerText = "⚠️ تعذر تحميل مكتبة الكاميرا، تأكد من الإنترنت أو اكتب رقم التذكرة يدوياً.";
+        err.classList.remove('hidden'); return;
       }
-
       adminScanBusy = false;
       if (!adminQrInstance) adminQrInstance = new Html5Qrcode("adminQrReader");
-
       var startBtn = document.getElementById('startScanBtn');
-      startBtn.disabled = true;
-      startBtn.innerText = "جاري فتح الكاميرا...";
+      startBtn.disabled = true; startBtn.innerText = "جاري فتح الكاميرا...";
 
       adminQrInstance.start(
         { facingMode: "environment" },
@@ -1757,15 +1757,12 @@
         function() {}
       ).then(function() {
         adminScannerRunning = true;
-        startBtn.disabled = false;
-        startBtn.innerText = "▶️ فتح الكاميرا والبدء";
-        startBtn.classList.add('hidden');
-        document.getElementById('stopScanBtn').classList.remove('hidden');
+        startBtn.disabled = false; startBtn.innerText = "▶️ فتح الكاميرا والبدء";
+        startBtn.classList.add('hidden'); document.getElementById('stopScanBtn').classList.remove('hidden');
       }).catch(function() {
         adminScannerRunning = false;
-        startBtn.disabled = false;
-        startBtn.innerText = "▶️ فتح الكاميرا والبدء";
-        err.innerText = "⚠️ تعذر فتح الكاميرا — تأكد من السماح بصلاحية الكاميرا للمتصفح (HTTPS)، أو استخدم خانة رقم التذكرة يدوياً.";
+        startBtn.disabled = false; startBtn.innerText = "▶️ فتح الكاميرا والبدء";
+        err.innerText = "⚠️ تعذر فتح الكاميرا — تأكد من صلاحية الكاميرا للمتصفح أو استخدم البحث اليدوي.";
         err.classList.remove('hidden');
       });
     }
@@ -1782,8 +1779,7 @@
     function manualScanLookup() {
       var ref = extractRefFromQr(document.getElementById('manualScanRef').value);
       if (!ref) return;
-      stopAdminScanner();
-      lookupScannedTicket(ref);
+      stopAdminScanner(); lookupScannedTicket(ref);
     }
 
     function lookupScannedTicket(ref) {
@@ -1791,8 +1787,7 @@
       box.className = "scan-result-card";
       box.innerHTML = '<div style="font-size:28px;">⏳</div><p style="font-weight:700;">جاري فحص التذكرة <span style="direction:ltr; display:inline-block;">' + esc(ref) + '</span>...</p>';
 
-      apiCall("verifyRef", { ref: ref }, function(res) {
-        var local = dashData.bookings.filter(function(x) { return String(x.ref || "").toUpperCase() === ref; })[0];
+      apiCall("verifyRef", { ref: ref, username: adminUser, password: adminPass }, function(res) {
         if (!res || !res.success) {
           box.className = "scan-result-card is-danger";
           box.innerHTML =
@@ -1803,13 +1798,7 @@
           return;
         }
         var b = res.booking;
-        if (local) {
-          b.studentId = local.studentId || b.studentIdMasked;
-          b.note = local.note || "";
-          b.handledBy = local.handledBy || "";
-        } else {
-          b.studentId = b.studentIdMasked || "--";
-        }
+        b.studentId = b.studentIdMasked || "--";
         renderAdminScanResult(b, "");
       }, function() {
         box.className = "scan-result-card is-danger";
@@ -1821,15 +1810,16 @@
 
     function renderAdminScanResult(b, feedbackMsg) {
       var box = document.getElementById('scanResultBox');
+      var isSec = isSecurityOnly();
       var cardCls = "scan-result-card is-ok";
-      var icon = "✅", heading = "تذكرة صحيحة ومعتمدة", headColor = "#059669";
+      var icon = "✅", heading = "تذكرة صحيحة — دخول مسموح", headColor = "#059669";
 
       if (b.status === "COMPLETED") {
         cardCls = "scan-result-card is-danger";
         icon = "⛔"; heading = "غير مسموح بالدخول — تذكرة مستخدمة!"; headColor = "#dc2626";
       } else if (b.status === "CHECKED_IN") {
         cardCls = "scan-result-card is-warn";
-        icon = "⚠️"; heading = "تم تسجيل حضور الطالب مسبقاً"; headColor = "#d97706";
+        icon = "⚠️"; heading = "الطالب مسجل دخول بالفعل"; headColor = "#d97706";
       } else if (b.status === "NEEDS_FOLLOWUP") {
         cardCls = "scan-result-card is-warn";
         icon = "🔄"; heading = "تذكرة قيد الاستكمال"; headColor = "#d97706";
@@ -1854,16 +1844,22 @@
 
       var safeRef = esc(b.ref);
       var actionsHtml = "";
-      if (b.status === "BOOKED" || b.status === "NEEDS_FOLLOWUP") {
+      if (b.status === "BOOKED") {
         actionsHtml =
-          '<textarea id="scanNoteInput" rows="2" placeholder="ملاحظة اختيارية (تُحفظ مع الإجراء)..." style="font-size:12.5px;"></textarea>' +
-          '<button class="btn-green" style="width:100%; font-size:15px;" data-scan-act="status" data-status="CHECKED_IN" data-ref="' + safeRef + '">✅ تأكيد حضور الطالب الآن</button>' +
-          '<button class="btn-purple" style="width:100%;" data-scan-act="modal" data-ref="' + safeRef + '">🔄 استكمال / نقل لموعد جديد</button>';
+          (isSec ? '' : '<textarea id="scanNoteInput" rows="2" placeholder="ملاحظة اختيارية..." style="font-size:12.5px;"></textarea>') +
+          '<button class="btn-green" style="width:100%; font-size:15px;" data-scan-act="status" data-status="CHECKED_IN" data-ref="' + safeRef + '">✅ تسجيل دخول الطالب الآن</button>' +
+          (isSec ? '' : '<button class="btn-purple" style="width:100%;" data-scan-act="modal" data-ref="' + safeRef + '">🔄 استكمال / نقل لموعد جديد</button>');
       } else if (b.status === "CHECKED_IN") {
         actionsHtml =
-          '<textarea id="scanNoteInput" rows="2" placeholder="ملاحظة اختيارية..." style="font-size:12.5px;"></textarea>' +
-          '<button class="btn-green" style="width:100%; background:#047857; font-size:15px;" data-scan-act="status" data-status="COMPLETED" data-ref="' + safeRef + '">🏁 إنهاء الخدمة بالكامل</button>' +
-          '<button class="btn-purple" style="width:100%;" data-scan-act="modal" data-ref="' + safeRef + '">🔄 لم يُكمل / نقل</button>';
+          (isSec ? '' : '<textarea id="scanNoteInput" rows="2" placeholder="ملاحظة اختيارية..." style="font-size:12.5px;"></textarea>') +
+          '<button class="btn-rose" style="width:100%; font-size:15px;" data-scan-act="status" data-status="COMPLETED" data-ref="' + safeRef + '">🚪 تسجيل خروج نهائي (إنهاء الخدمة)</button>' +
+          (isSec ? '' : '<button class="btn-purple" style="width:100%;" data-scan-act="modal" data-ref="' + safeRef + '">🔄 لم يُكمل / نقل</button>');
+      } else if (b.status === "NEEDS_FOLLOWUP") {
+        actionsHtml = isSec
+          ? '<div class="followup-banner" style="margin:0;">🔄 تذكرة قيد الاستكمال — وجّه الطالب لشؤون الطلاب.</div>'
+          : '<textarea id="scanNoteInput" rows="2" placeholder="ملاحظة اختيارية..." style="font-size:12.5px;"></textarea>' +
+            '<button class="btn-green" style="width:100%;" data-scan-act="status" data-status="CHECKED_IN" data-ref="' + safeRef + '">✅ تأكيد حضور الطالب</button>' +
+            '<button class="btn-purple" style="width:100%;" data-scan-act="modal" data-ref="' + safeRef + '">🔄 نقل لموعد جديد</button>';
       } else if (b.status === "COMPLETED") {
         actionsHtml = '<div class="sys-alert" style="margin:0;">⛔ الطالب أنهى خدمته بالفعل — غير مسموح له بالدخول مرة أخرى.</div>';
       }
@@ -1881,8 +1877,8 @@
           '<div><strong>الطالب:</strong> ' + esc(b.name) + '</div>' +
           '<div><strong>الكود الأكاديمي:</strong> ' + esc(b.studentId || b.studentIdMasked || "--") + '</div>' +
           '<div><strong>الموعد:</strong> ' + esc(b.day) + ' (' + esc(b.date) + ') — ' + esc(b.time) + '</div>' +
-          (b.checkInTime ? '<div><strong>وقت الحضور:</strong> <span style="direction:ltr; display:inline-block;">' + esc(b.checkInTime) + '</span></div>' : '') +
-          (b.note ? '<div><strong>ملاحظة:</strong> ' + esc(b.note) + '</div>' : '') +
+          (b.checkInTime ? '<div><strong>وقت الدخول:</strong> <span style="direction:ltr; display:inline-block;">' + esc(b.checkInTime) + '</span></div>' : '') +
+          (!isSec && b.note ? '<div><strong>ملاحظة:</strong> ' + esc(b.note) + '</div>' : '') +
           (b.handledBy ? '<div><strong>الموظف:</strong> ' + esc(b.handledBy) + '</div>' : '') +
         '</div>' +
         fbHtml +
@@ -1902,6 +1898,7 @@
     });
 
     function adminScanAction(ref, newStatus, btn) {
+      if (newStatus === "COMPLETED" && !confirm("هل أنهى الطالب خدمته فعلاً ولا يُسمح له بالعودة بنفس التذكرة؟")) return;
       var noteEl = document.getElementById('scanNoteInput');
       var noteVal = noteEl ? noteEl.value.trim() : "";
       if (btn) { btn.disabled = true; btn.innerText = "جاري الحفظ..."; }
@@ -1914,11 +1911,17 @@
           alert(res ? res.message : "تعذر تنفيذ الإجراء.");
           return;
         }
-        loadDashboardRes(res);
-        var updated = dashData.bookings.filter(function(x) { return String(x.ref || "").toUpperCase() === String(ref).toUpperCase(); })[0];
-        if (updated) {
-          var msg = newStatus === "CHECKED_IN" ? "✅ تم تسجيل حضور الطالب بنجاح!" : "🏁 تم إنهاء الخدمة بنجاح!";
-          renderAdminScanResult(updated, msg);
+        var msg = newStatus === "CHECKED_IN"
+          ? "✅ تم تسجيل دخول الطالب بنجاح!"
+          : "🚪 تم تسجيل الخروج النهائي وإنهاء الخدمة!";
+
+        if (res.bookings && !isSecurityOnly()) {
+          loadDashboardRes(res, false);
+          var updated = dashData.bookings.filter(function(x) { return String(x.ref || "").toUpperCase() === String(ref).toUpperCase(); })[0];
+          if (updated) renderAdminScanResult(updated, msg);
+        } else if (res.booking) {
+          res.booking.studentId = res.booking.studentIdMasked || "--";
+          renderAdminScanResult(res.booking, msg);
         }
       }, function() {
         if (btn) btn.disabled = false;
@@ -1930,6 +1933,256 @@
       document.getElementById('manualScanRef').value = "";
       document.getElementById('scanResultBox').className = "hidden";
       startAdminScanner();
+    }
+
+    /* ========== الحجز الاستثنائي (SUPER_ADMIN & ADMIN) ========== */
+
+    function openExceptionalModal() {
+      excStudentQuery = "";
+      document.getElementById('excQueryInput').value = "";
+      document.getElementById('excStudentBox').classList.add('hidden');
+      document.getElementById('excFormWrap').classList.add('hidden');
+      document.getElementById('excResultBox').classList.add('hidden');
+      document.getElementById('excError').classList.add('hidden');
+      document.getElementById('excReasonInput').value = "";
+      document.getElementById('excAllowOverflow').checked = true;
+      document.getElementById('exceptionalModal').classList.remove('hidden');
+      document.getElementById('excQueryInput').focus();
+    }
+
+    function closeExceptionalModal() {
+      document.getElementById('exceptionalModal').classList.add('hidden');
+    }
+
+    function setExcReason(txt) {
+      document.getElementById('excReasonInput').value = txt;
+    }
+
+    function lookupStudentForExceptional() {
+      var q = document.getElementById('excQueryInput').value.trim();
+      var err = document.getElementById('excError');
+      var stBox = document.getElementById('excStudentBox');
+      var formWrap = document.getElementById('excFormWrap');
+      var resBox = document.getElementById('excResultBox');
+      var btn = document.getElementById('excSearchBtn');
+
+      err.classList.add('hidden'); stBox.classList.add('hidden');
+      formWrap.classList.add('hidden'); resBox.classList.add('hidden');
+
+      if (!q) { err.innerText = "أدخل الرقم القومي أو الكود الأكاديمي أولاً."; err.classList.remove('hidden'); return; }
+      btn.disabled = true; btn.innerText = "...";
+
+      apiCall("adminLookupStudent", { username: adminUser, password: adminPass, query: q }, function(res) {
+        btn.disabled = false; btn.innerText = "بحث ←";
+        if (!res || !res.success) {
+          err.innerText = "❌ " + (res ? res.message : "تعذر البحث.");
+          err.classList.remove('hidden'); return;
+        }
+        excStudentQuery = q;
+        var st = res.student;
+        var existingHtml = "";
+        var blockNew = false;
+
+        if (res.existingBooking) {
+          var eb = res.existingBooking;
+          if (eb.status === "COMPLETED") {
+            blockNew = true;
+            existingHtml = '<div style="color:#dc2626; font-weight:800; margin-top:4px;">⛔ الطالب أتم خدمته بالفعل بتذكرة (' + esc(eb.ref) + ') ولا يمكن إصدار حجز جديد له.</div>';
+          } else {
+            existingHtml = '<div style="color:#92400e; font-weight:700; margin-top:4px;">⚠️ للطالب حجز حالي: ' + esc(eb.ref) + ' (' + esc(eb.date) + ' — ' + esc(eb.status) + ') — سيتم استبداله تلقائياً بالحجز الاستثنائي.</div>';
+          }
+        }
+
+        stBox.innerHTML =
+          '<strong>الطالب:</strong> ' + esc(st.name) + '<br>' +
+          '<strong>الكود الأكاديمي:</strong> <span style="direction:ltr; display:inline-block;">' + esc(st.id) + '</span>' +
+          (st.program ? ' • <strong>البرنامج:</strong> ' + esc(st.program) : '') +
+          (st.maskedNid ? '<br><strong>البطاقة:</strong> <span class="nid-mask">' + esc(st.maskedNid) + '</span>' : '') +
+          existingHtml;
+        stBox.classList.remove('hidden');
+
+        if (!blockNew) {
+          var sel = document.getElementById('excTargetSlot');
+          sel.innerHTML = '<option value="">-- اختر اليوم والفترة --</option>';
+          dashData.slots.forEach(function(s) {
+            var rem = s.maxCap - s.bookedCount;
+            var opt = document.createElement('option');
+            opt.value = s.slotKey;
+            var tags = (s.isPassed ? " [منتهية]" : "") + (rem > 0 ? " [متاح: " + rem + "]" : " [مكتمل]");
+            opt.textContent = s.day + " (" + s.date + ") - " + s.time + tags;
+            sel.appendChild(opt);
+          });
+          formWrap.classList.remove('hidden');
+        }
+      }, function() {
+        btn.disabled = false; btn.innerText = "بحث ←";
+        err.innerText = "تعذر الاتصال بالسيرفر."; err.classList.remove('hidden');
+      });
+    }
+
+    function submitExceptionalBooking() {
+      var slotKey = document.getElementById('excTargetSlot').value;
+      var reason = document.getElementById('excReasonInput').value.trim();
+      var allowOverflow = document.getElementById('excAllowOverflow').checked;
+      var err = document.getElementById('excError');
+      var resBox = document.getElementById('excResultBox');
+      var btn = document.getElementById('excSubmitBtn');
+      err.classList.add('hidden');
+
+      if (!excStudentQuery) { err.innerText = "ابحث عن الطالب أولاً."; err.classList.remove('hidden'); return; }
+      if (!slotKey) { err.innerText = "اختر الفترة المطلوبة."; err.classList.remove('hidden'); return; }
+      if (!reason) { err.innerText = "يرجى كتابة سبب الاستثناء (إجباري)."; err.classList.remove('hidden'); return; }
+
+      btn.disabled = true; btn.innerText = "جاري إصدار التذكرة...";
+      apiCall("adminCreateExceptional", {
+        username: adminUser, password: adminPass,
+        query: excStudentQuery, targetSlotKey: slotKey,
+        reason: reason, allowOverflow: allowOverflow
+      }, function(res) {
+        btn.disabled = false; btn.innerText = "⭐ إصدار تذكرة الحجز الاستثنائي";
+        if (!res || !res.success) {
+          err.innerText = "⚠️ " + (res ? res.message : "تعذر إنشاء الحجز.");
+          err.classList.remove('hidden'); return;
+        }
+        loadDashboardRes(res, false);
+        var cb = res.createdBooking;
+        document.getElementById('excFormWrap').classList.add('hidden');
+        resBox.innerHTML =
+          '<div class="sys-ok" style="text-align:right; line-height:1.9;">' +
+            '<div style="text-align:center; font-size:15px; margin-bottom:4px;">⭐ تم إصدار الحجز الاستثنائي بنجاح!</div>' +
+            '<strong>رقم التذكرة:</strong> <span style="direction:ltr; display:inline-block;">' + esc(cb.ref) + '</span><br>' +
+            '<strong>دور الحسابات:</strong> ' + cb.queueNum + (cb.maxCap ? ' من ' + cb.maxCap : '') +
+            (cb.expectedTime ? ' (الموعد التقديري: ' + esc(cb.expectedTime) + ' — الحضور: ' + esc(cb.arriveByTime) + ')' : '') + '<br>' +
+            '<strong>الموعد:</strong> ' + esc(cb.day) + ' (' + esc(cb.date) + ') — ' + esc(cb.time) +
+          '</div>';
+        resBox.classList.remove('hidden');
+      }, function() {
+        btn.disabled = false; btn.innerText = "⭐ إصدار تذكرة الحجز الاستثنائي";
+        err.innerText = "تعذر الاتصال بالسيرفر."; err.classList.remove('hidden');
+      });
+    }
+
+    /* ========== إدارة المستخدمين (SUPER_ADMIN فقط) ========== */
+
+    function renderUsersTable() {
+      var tbody = document.getElementById('usersTbody');
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      var list = dashData.users || [];
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">لا يوجد مستخدمون</td></tr>';
+        return;
+      }
+      list.forEach(function(u, idx) {
+        var isMe = u.username.toLowerCase() === adminUser.toLowerCase();
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + (idx + 1) + '</td>' +
+          '<td style="direction:ltr; font-weight:800;">' + esc(u.username) + (isMe ? ' <span class="badge b-booked">أنت</span>' : '') + '</td>' +
+          '<td style="font-weight:700;">' + esc(u.fullName) + '</td>' +
+          '<td>' + roleBadgeHtml(u.role) + '</td>' +
+          '<td>' + (u.active ? '<span class="badge b-checked">مفعّل</span>' : '<span class="badge b-cancel">معطّل</span>') + '</td>' +
+          '<td>' +
+            '<button class="btn-blue btn-sm" data-user-edit="' + esc(u.username) + '">✏️ تعديل</button>' +
+            (!isMe ? '<button class="' + (u.active ? 'btn-red' : 'btn-green') + ' btn-sm" data-user-toggle="' + esc(u.username) + '">' + (u.active ? 'تعطيل' : 'تفعيل') + '</button>' : '') +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('usersTbody').addEventListener('click', function(e) {
+      var editBtn = e.target.closest('button[data-user-edit]');
+      if (editBtn) {
+        var un = editBtn.getAttribute('data-user-edit');
+        var u = (dashData.users || []).filter(function(x) { return x.username === un; })[0];
+        if (u) openUserModal(u);
+        return;
+      }
+      var togBtn = e.target.closest('button[data-user-toggle]');
+      if (togBtn && !togBtn.disabled) {
+        var un2 = togBtn.getAttribute('data-user-toggle');
+        var u2 = (dashData.users || []).filter(function(x) { return x.username === un2; })[0];
+        if (!u2) return;
+        togBtn.disabled = true; togBtn.innerText = "...";
+        apiCall("adminSaveUser", {
+          username: adminUser, password: adminPass,
+          targetUsername: u2.username, targetPassword: "",
+          targetFullName: u2.fullName, targetRole: u2.role,
+          targetActive: !u2.active, isEdit: true
+        }, function(res) {
+          if (res && res.success) loadDashboardRes(res, false);
+          else { togBtn.disabled = false; alert(res ? res.message : "خطأ"); }
+        }, function() { togBtn.disabled = false; alert("تعذر الاتصال بالسيرفر."); });
+      }
+    });
+
+    function openUserModal(userObj) {
+      document.getElementById('umError').classList.add('hidden');
+      if (userObj) {
+        userModalIsEdit = true;
+        var isMe = userObj.username.toLowerCase() === adminUser.toLowerCase();
+        document.getElementById('userModalTitle').innerText = "✏️ تعديل المستخدم: " + userObj.username;
+        document.getElementById('umUsername').value = userObj.username;
+        document.getElementById('umUsername').readOnly = true;
+        document.getElementById('umPassLabel').innerText = "كلمة مرور جديدة (اتركها فارغة لعدم التغيير):";
+        document.getElementById('umPassword').value = "";
+        document.getElementById('umFullName').value = userObj.fullName;
+        document.getElementById('umRole').value = userObj.role;
+        document.getElementById('umRole').disabled = isMe;
+        document.getElementById('umActive').checked = !!userObj.active;
+        document.getElementById('umActive').disabled = isMe;
+      } else {
+        userModalIsEdit = false;
+        document.getElementById('userModalTitle').innerText = "➕ إضافة مستخدم جديد";
+        document.getElementById('umUsername').value = "";
+        document.getElementById('umUsername').readOnly = false;
+        document.getElementById('umPassLabel').innerText = "كلمة المرور:";
+        document.getElementById('umPassword').value = "";
+        document.getElementById('umFullName').value = "";
+        document.getElementById('umRole').value = "SECURITY";
+        document.getElementById('umRole').disabled = false;
+        document.getElementById('umActive').checked = true;
+        document.getElementById('umActive').disabled = false;
+      }
+      document.getElementById('userModal').classList.remove('hidden');
+    }
+
+    function closeUserModal() { document.getElementById('userModal').classList.add('hidden'); }
+
+    function submitSaveUser() {
+      var tUser = document.getElementById('umUsername').value.trim();
+      var tPass = document.getElementById('umPassword').value.trim();
+      var tName = document.getElementById('umFullName').value.trim();
+      var tRole = document.getElementById('umRole').value;
+      var tActive = document.getElementById('umActive').checked;
+      var err = document.getElementById('umError');
+      var btn = document.getElementById('umSaveBtn');
+      err.classList.add('hidden');
+
+      if (!tUser || tUser.indexOf(" ") !== -1) { err.innerText = "اسم المستخدم مطلوب وبدون مسافات."; err.classList.remove('hidden'); return; }
+      if (!tName) { err.innerText = "الاسم الكامل مطلوب."; err.classList.remove('hidden'); return; }
+      if (!userModalIsEdit && !tPass) { err.innerText = "أدخل كلمة مرور للمستخدم الجديد."; err.classList.remove('hidden'); return; }
+
+      btn.disabled = true; btn.innerText = "جاري الحفظ...";
+      apiCall("adminSaveUser", {
+        username: adminUser, password: adminPass,
+        targetUsername: tUser, targetPassword: tPass,
+        targetFullName: tName, targetRole: tRole,
+        targetActive: tActive, isEdit: userModalIsEdit
+      }, function(res) {
+        btn.disabled = false; btn.innerText = "حفظ المستخدم ✅";
+        if (!res || !res.success) { err.innerText = res ? res.message : "تعذر الحفظ."; err.classList.remove('hidden'); return; }
+        // إذا عدّل السوبر أدمن باسورد نفسه نحدّثه في الجلسة الحالية
+        if (userModalIsEdit && tUser.toLowerCase() === adminUser.toLowerCase() && tPass) {
+          adminPass = tPass;
+        }
+        closeUserModal();
+        loadDashboardRes(res, false);
+        alert("تم حفظ المستخدم بنجاح ✅");
+      }, function() {
+        btn.disabled = false; btn.innerText = "حفظ المستخدم ✅";
+        err.innerText = "تعذر الاتصال بالسيرفر."; err.classList.remove('hidden');
+      });
     }
 
     /* ========== التقارير والتصدير ========== */
@@ -1956,13 +2209,11 @@
         var r = map[k];
         if (b.status === "CANCELLED") { r.cancelled++; return; }
         if (b.status === "RESCHEDULED") return;
-
         r.active++;
         if (b.status === "CHECKED_IN" || b.status === "COMPLETED" || (b.status === "NEEDS_FOLLOWUP" && b.checkInTime)) r.attended++;
         if (b.status === "COMPLETED") r.completed++;
         if (b.status === "NEEDS_FOLLOWUP") r.followUp++;
         if (b.isNoShow) r.noShow++;
-
         if (b.punctualityCode === "ON_TIME") r.onTime++;
         else if (b.punctualityCode === "EARLY") r.early++;
         else if (b.punctualityCode === "LATE") r.late++;
@@ -1989,6 +2240,7 @@
 
     function renderReportsSection() {
       var all = dashData.bookings;
+      var excList = all.filter(function(b) { return b.isExceptional; });
       var onTimeList = all.filter(function(b) { return b.punctualityCode === "ON_TIME"; });
       var offTimeList = all.filter(function(b) { return b.punctualityCode === "EARLY" || b.punctualityCode === "LATE" || b.punctualityCode === "WRONG_DAY" || b.punctualityCode === "EARLY_DAY"; });
       var noShowList = all.filter(function(b) { return b.isNoShow; });
@@ -2002,6 +2254,7 @@
 
       document.getElementById('exportCardsGrid').innerHTML =
         '<div class="export-card"><div><div class="ec-title">📊 ملخص الأيام والفترات</div><div class="ec-count">' + summaryRows.length + ' فترة</div></div><button class="btn-blue btn-sm" style="padding:7px;" onclick="exportSummaryCSV()">تنزيل Excel</button></div>' +
+        '<div class="export-card" style="border-color:#f59e0b; background:#fffbeb;"><div><div class="ec-title">⭐ كشف الحجوزات الاستثنائية</div><div class="ec-count">' + excList.length + ' طالب</div></div><button class="btn-amber btn-sm" style="padding:7px;" onclick="exportReportType(\'EXCEPTIONAL\')">تنزيل Excel</button></div>' +
         '<div class="export-card"><div><div class="ec-title">✅ كشف الملتزمين بالموعد</div><div class="ec-count">' + onTimeList.length + ' طالب</div></div><button class="btn-green btn-sm" style="padding:7px;" onclick="exportReportType(\'ONTIME\')">تنزيل Excel</button></div>' +
         '<div class="export-card"><div><div class="ec-title">⚠️ غير الملتزمين (مبكر/متأخر/يوم مختلف)</div><div class="ec-count">' + offTimeList.length + ' طالب</div></div><button class="btn-amber btn-sm" style="padding:7px;" onclick="exportReportType(\'OFFTIME\')">تنزيل Excel</button></div>' +
         '<div class="export-card"><div><div class="ec-title">⛔ كشف الغياب (فات موعده)</div><div class="ec-count">' + noShowList.length + ' طالب</div></div><button class="btn-rose btn-sm" style="padding:7px;" onclick="exportReportType(\'NOSHOW\')">تنزيل Excel</button></div>' +
@@ -2060,10 +2313,7 @@
 
     function renderSlotsTable() {
       var tbody = document.getElementById('slotsTbody');
-      var editable = canManageSlots();
-      document.getElementById('slotsRoleNote').innerText = editable
-        ? "يمكنك تعديل السعة القصوى لكل فترة وحفظها مباشرة."
-        : "عرض فقط: تعديل السعة متاح لحساب المدير (ADMIN / SUPER_ADMIN).";
+      if (!tbody) return;
       tbody.innerHTML = "";
       dashData.slots.forEach(function(s, idx) {
         var tr = document.createElement('tr');
@@ -2073,8 +2323,8 @@
           '<td>' + esc(s.day) + ' (' + esc(s.date) + ')' + statusTag + '</td>' +
           '<td>' + esc(s.time) + '</td><td>' + esc(s.allowedBatch) + '</td>' +
           '<td style="font-weight:800; color:#1d4ed8;">' + s.bookedCount + ' / ' + s.maxCap + '</td>' +
-          '<td><input type="number" min="0" id="cap_' + idx + '" value="' + s.maxCap + '" style="width:85px; padding:5px 8px;" ' + (editable ? '' : 'disabled') + '></td>' +
-          '<td><button class="btn-blue btn-sm" style="padding:6px 12px;" data-slot-idx="' + idx + '" data-slot-id="' + esc(s.slotId) + '" data-slot-date="' + esc(s.date) + '" ' + (editable ? '' : 'disabled') + '>حفظ</button></td>';
+          '<td><input type="number" min="0" id="cap_' + idx + '" value="' + s.maxCap + '" style="width:85px; padding:5px 8px;"></td>' +
+          '<td><button class="btn-blue btn-sm" style="padding:6px 12px;" data-slot-idx="' + idx + '" data-slot-id="' + esc(s.slotId) + '" data-slot-date="' + esc(s.date) + '">حفظ</button></td>';
         tbody.appendChild(tr);
       });
     }
@@ -2089,74 +2339,55 @@
       btn.disabled = true; btn.innerText = "...";
       apiCall("adminUpdateCap", { username: adminUser, password: adminPass, slotId: slotId, slotDate: slotDate, newCap: val }, function(res) {
         btn.disabled = false; btn.innerText = "حفظ";
-        if (res && res.success) { loadDashboardRes(res); alert("تم تحديث السعة بنجاح ✅"); }
+        if (res && res.success) { loadDashboardRes(res, false); alert("تم تحديث السعة بنجاح ✅"); }
         else alert(res ? res.message : "خطأ");
-      }, function() {
-        btn.disabled = false; btn.innerText = "حفظ";
-        alert("تعذر تحديث السعة.");
-      });
+      }, function() { btn.disabled = false; btn.innerText = "حفظ"; alert("تعذر تحديث السعة."); });
     });
 
     function setStatus(ref, st, btn) {
       if (btn) { btn.disabled = true; btn.innerText = "..."; }
       apiCall("adminUpdateStatus", { username: adminUser, password: adminPass, ref: ref, status: st, note: "" }, function(res) {
-        if (res && res.success) loadDashboardRes(res);
+        if (res && res.success) loadDashboardRes(res, false);
         else { if (btn) btn.disabled = false; alert(res ? res.message : "خطأ"); refreshData(); }
-      }, function() {
-        if (btn) btn.disabled = false; alert("تعذر الاتصال بالسيرفر، حاول مرة أخرى."); refreshData();
-      });
+      }, function() { if (btn) btn.disabled = false; alert("تعذر الاتصال بالسيرفر."); refreshData(); });
     }
 
     function openFollowUpModal(ref) {
       var b = dashData.bookings.filter(function(item) { return item.ref === ref; })[0];
       if (!b) return;
       activeModalRef = b.ref;
-
       document.getElementById('mStudentInfo').innerHTML =
         '<strong>الطالب:</strong> ' + esc(b.name) + ' (' + esc(b.studentId) + ')<br>' +
         '<strong>التذكرة الحالية:</strong> <span style="direction:ltr; display:inline-block;">' + esc(b.ref) + '</span>' +
         (b.queueNum ? ' — <strong>الدور بالحسابات:</strong> ' + b.queueNum : '') + '<br>' +
         '<strong>الموعد الحالي:</strong> ' + esc(b.day) + ' (' + esc(b.date) + ') — ' + esc(b.time);
-
       document.getElementById('mReasonInput').value = b.note || "";
       document.getElementById('mAllowOverflow').checked = false;
       document.getElementById('mError').classList.add('hidden');
-
       var sel = document.getElementById('mTargetSlot');
       sel.innerHTML = '<option value="">-- اختر الفترة الجديدة --</option>';
       dashData.slots.forEach(function(s) {
         var rem = s.maxCap - s.bookedCount;
         var opt = document.createElement('option');
         opt.value = s.slotKey;
-        var tags = "";
-        if (s.date === b.date && s.time === b.time) tags += " [حالية]";
-        if (s.isPassed) tags += " [منتهية]";
-        tags += (rem > 0 ? " [متاح: " + rem + "]" : " [مكتمل]");
+        var tags = (s.date === b.date && s.time === b.time ? " [حالية]" : "") + (s.isPassed ? " [منتهية]" : "") + (rem > 0 ? " [متاح: " + rem + "]" : " [مكتمل]");
         opt.textContent = s.day + " (" + s.date + ") - " + s.time + tags;
         sel.appendChild(opt);
       });
       document.getElementById('followUpModal').classList.remove('hidden');
     }
 
-    function closeFollowUpModal() {
-      activeModalRef = "";
-      document.getElementById('followUpModal').classList.add('hidden');
-    }
-    function setReason(txt) {
-      document.getElementById('mReasonInput').value = txt;
-    }
+    function closeFollowUpModal() { activeModalRef = ""; document.getElementById('followUpModal').classList.add('hidden'); }
+    function setReason(txt) { document.getElementById('mReasonInput').value = txt; }
 
     function submitNeedsFollowUp() {
       if (!activeModalRef) return;
       var reason = document.getElementById('mReasonInput').value.trim() || "لم تكتمل إجراءات التسجيل";
-      var btn = document.getElementById('mAllowRebookBtn');
-      var err = document.getElementById('mError');
-      err.classList.add('hidden');
-      btn.disabled = true; btn.innerText = "جاري الحفظ...";
-
+      var btn = document.getElementById('mAllowRebookBtn'), err = document.getElementById('mError');
+      err.classList.add('hidden'); btn.disabled = true; btn.innerText = "جاري الحفظ...";
       apiCall("adminUpdateStatus", { username: adminUser, password: adminPass, ref: activeModalRef, status: "NEEDS_FOLLOWUP", note: reason }, function(res) {
         btn.disabled = false; btn.innerText = "وضع الحالة «لم يُكمل» وفتح إعادة الحجز للطالب 🔄";
-        if (res && res.success) { closeFollowUpModal(); loadDashboardRes(res); }
+        if (res && res.success) { closeFollowUpModal(); loadDashboardRes(res, false); }
         else { err.innerText = res ? res.message : "تعذر التحديث"; err.classList.remove('hidden'); }
       }, function() {
         btn.disabled = false; btn.innerText = "وضع الحالة «لم يُكمل» وفتح إعادة الحجز للطالب 🔄";
@@ -2169,14 +2400,9 @@
       var targetSlotKey = document.getElementById('mTargetSlot').value;
       var reason = document.getElementById('mReasonInput').value.trim() || "استكمال إجراءات التسجيل";
       var allowOverflow = document.getElementById('mAllowOverflow').checked;
-      var err = document.getElementById('mError');
-      var btn = document.getElementById('mMoveNowBtn');
-
+      var err = document.getElementById('mError'), btn = document.getElementById('mMoveNowBtn');
       err.classList.add('hidden');
-      if (!targetSlotKey) {
-        err.innerText = "⚠️ يرجى اختيار الفترة الجديدة أولاً."; err.classList.remove('hidden'); return;
-      }
-
+      if (!targetSlotKey) { err.innerText = "⚠️ يرجى اختيار الفترة الجديدة أولاً."; err.classList.remove('hidden'); return; }
       btn.disabled = true; btn.innerText = "جاري النقل وإصدار التذكرة...";
       apiCall("adminReschedule", {
         username: adminUser, password: adminPass,
@@ -2185,8 +2411,7 @@
       }, function(res) {
         btn.disabled = false; btn.innerText = "نقل الطالب وإصدار تذكرة جديدة ✅";
         if (res && res.success) {
-          closeFollowUpModal();
-          loadDashboardRes(res);
+          closeFollowUpModal(); loadDashboardRes(res, false);
           alert("تم نقل الطالب وإصدار تذكرة جديدة ودور جديد في الحسابات بنجاح ✅");
         } else { err.innerText = res ? res.message : "تعذر النقل"; err.classList.remove('hidden'); }
       }, function() {
@@ -2196,15 +2421,19 @@
     }
 
     function switchTab(t, autoStartCam) {
+      if (isSecurityOnly() && t !== 'scanner') t = 'scanner';
+      if (!isSuperAdmin() && (t === 'slots' || t === 'users')) t = 'bookings';
       if (t !== 'scanner') stopAdminScanner();
       document.getElementById('bookingsSection').classList.toggle('hidden', t !== 'bookings');
       document.getElementById('scannerSection').classList.toggle('hidden', t !== 'scanner');
       document.getElementById('reportsSection').classList.toggle('hidden', t !== 'reports');
       document.getElementById('slotsSection').classList.toggle('hidden', t !== 'slots');
+      document.getElementById('usersSection').classList.toggle('hidden', t !== 'users');
       document.getElementById('tabBookingsBtn').classList.toggle('active', t === 'bookings');
       document.getElementById('tabScannerBtn').classList.toggle('active', t === 'scanner');
       document.getElementById('tabReportsBtn').classList.toggle('active', t === 'reports');
       document.getElementById('tabSlotsBtn').classList.toggle('active', t === 'slots');
+      document.getElementById('tabUsersBtn').classList.toggle('active', t === 'users');
       if (t === 'scanner' && autoStartCam) startAdminScanner();
     }
 
@@ -2225,15 +2454,15 @@
       var rows = [[
         "م", "الدور في الحسابات", "سعة الفترة", "الموعد التقديري للدور", "وقت الحضور (قبلها بربع ساعة)",
         "رقم التذكرة", "الكود الأكاديمي", "اسم الطالب", "البرنامج", "اليوم", "التاريخ", "الفترة",
-        "الحالة", "وقت الحجز", "وقت الحضور الفعلي", "الالتزام بالموعد",
+        "الحالة", "استثناء؟", "وقت الحجز", "وقت الحضور الفعلي", "الالتزام بالموعد",
         "ملاحظات الإدارة", "الموظف المسؤول"
       ]];
       list.forEach(function(b, i) {
         rows.push([
           i + 1, b.queueNum || "", b.maxCap || "", b.expectedTime || "", b.arriveByTime || "",
           b.ref, b.studentId, b.name, b.program, b.day, b.date, b.time,
-          statusArabicLabel(b), b.bookingTime, b.checkInTime, b.punctualityLabel,
-          b.note, b.handledBy
+          statusArabicLabel(b), b.isExceptional ? "نعم" : "لا",
+          b.bookingTime, b.checkInTime, b.punctualityLabel, b.note, b.handledBy
         ]);
       });
       downloadCSV(rows, filename);
@@ -2241,7 +2470,8 @@
     function exportCSV() { exportBookingsList(getFilteredBookings(), "OHI-Bookings.csv"); }
     function exportReportType(type) {
       var all = dashData.bookings;
-      if (type === "ONTIME") exportBookingsList(all.filter(function(b) { return b.punctualityCode === "ON_TIME"; }), "OHI-OnTime.csv");
+      if (type === "EXCEPTIONAL") exportBookingsList(all.filter(function(b) { return b.isExceptional; }), "OHI-Exceptional.csv");
+      else if (type === "ONTIME") exportBookingsList(all.filter(function(b) { return b.punctualityCode === "ON_TIME"; }), "OHI-OnTime.csv");
       else if (type === "OFFTIME") exportBookingsList(all.filter(function(b) { return b.punctualityCode === "EARLY" || b.punctualityCode === "LATE" || b.punctualityCode === "WRONG_DAY" || b.punctualityCode === "EARLY_DAY"; }), "OHI-OffTime.csv");
       else if (type === "NOSHOW") exportBookingsList(all.filter(function(b) { return b.isNoShow; }), "OHI-NoShow.csv");
       else if (type === "FOLLOWUP") exportBookingsList(all.filter(function(b) { return b.status === "NEEDS_FOLLOWUP"; }), "OHI-FollowUp.csv");
@@ -2260,7 +2490,7 @@
       downloadCSV(rows, "OHI-Summary-Report.csv");
     }
     function exportStaffCSV() {
-      var rows = [["م", "اسم الموظف", "إجمالي الإجراءات", "تأكيد حضور", "إنهاء خدمة", "استكمال", "إلغاء / نقل"]];
+      var rows = [["م", "اسم الموظف", "إجمالي الإجراءات", "تسجيل دخول", "إنهاء / خروج", "استكمال", "استثناء / أخرى"]];
       buildStaffRows().forEach(function(r, i) {
         rows.push([i + 1, r.name, r.total, r.checkedIn, r.completed, r.followUp, r.other]);
       });
