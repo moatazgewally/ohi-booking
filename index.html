@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
       --primary: #0f172a;
@@ -239,6 +240,23 @@
     .export-card .ec-title { font-size: 13px; font-weight: 800; color: var(--navy); }
     .export-card .ec-count { font-size: 11.5px; font-weight: 700; color: #64748b; }
 
+    /* ========== ماسح QR بالكاميرا للأدمن ========== */
+    .scanner-wrap { max-width: 520px; margin: 0 auto; text-align: center; }
+    #adminQrReader {
+      width: 100%; border-radius: 14px; overflow: hidden;
+      border: 3px solid var(--blue); background: #0f172a; min-height: 240px; margin: 12px 0;
+    }
+    .scan-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+    .manual-scan-row { display: flex; gap: 8px; margin-top: 10px; }
+    .scan-result-card {
+      margin-top: 16px; border: 2px solid #cbd5e1; border-radius: 16px;
+      padding: 16px; background: #fff; text-align: center;
+    }
+    .scan-result-card.is-danger { border-color: #dc2626; background: #fef2f2; }
+    .scan-result-card.is-ok { border-color: #059669; background: #f0fdf4; }
+    .scan-result-card.is-warn { border-color: #d97706; background: #fffbeb; }
+    .scan-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
@@ -272,7 +290,8 @@
       }
 
       body.mode-admin #studentModeView,
-      body.mode-admin #slotsSection { display: none !important; }
+      body.mode-admin #slotsSection,
+      body.mode-admin #scannerSection { display: none !important; }
       body.mode-admin .card { border: none; box-shadow: none; padding: 0; }
       body.mode-admin .table-wrap { overflow: visible !important; }
       body.mode-admin .print-header { display: block; }
@@ -484,7 +503,7 @@
         <a href="https://ohi-vcard.vercel.app/" target="_blank">الهوية الرقمية</a> •
         <button type="button" class="link-btn" onclick="openAdminMode()">لوحة الإدارة 🔐</button>
       </div>
-      <div>معهد أكتوبر العالي للهندسة والتكنولوجيا © 2026</div>
+      <div>معهد أكتوبر العالي للهندسة والتكنولوجيا © 2027</div>
     </div>
   </div>
 
@@ -507,10 +526,11 @@
       <div class="admin-header no-print">
         <div>
           <h1>📊 لوحة إدارة مواعيد التسجيل والتقارير - OHI</h1>
-          <small>متابعة الالتزام • دور الحسابات (النداء الآلي) • التقارير • مشاركة QR</small>
+          <small>متابعة الالتزام • دور الحسابات • مسح QR بالكاميرا • التقارير</small>
         </div>
         <div class="header-actions">
           <span class="admin-pill">👤 <span id="loggedAdminName">--</span> (<span id="loggedAdminRole">--</span>)</span>
+          <button class="btn-purple" onclick="openAdminScannerTab()">📷 مسح QR</button>
           <button class="btn-dark" onclick="openShareQrModal()">مشاركة QR</button>
           <button class="btn-green" id="refreshBtn" onclick="refreshData()">تحديث 🔄</button>
           <button class="btn-amber" onclick="window.print()">طباعة 🖨️</button>
@@ -531,6 +551,7 @@
 
       <div class="tabs no-print">
         <button id="tabBookingsBtn" class="tab-btn active" onclick="switchTab('bookings')">📋 كشف الطلاب المحجوزين</button>
+        <button id="tabScannerBtn" class="tab-btn" onclick="switchTab('scanner', true)">📷 مسح QR بالكاميرا</button>
         <button id="tabReportsBtn" class="tab-btn" onclick="switchTab('reports')">📈 التقارير والتصدير</button>
         <button id="tabSlotsBtn" class="tab-btn" onclick="switchTab('slots')">⏰ إدارة الفترات والسعة</button>
       </div>
@@ -590,7 +611,30 @@
         </div>
       </div>
 
-      <!-- تبويب 2: التقارير والتصدير -->
+      <!-- تبويب 2: ماسح QR بالكاميرا للأدمن -->
+      <div id="scannerSection" class="card hidden no-print">
+        <div class="scanner-wrap">
+          <h3 style="margin-bottom:4px;">📷 مسح تذكرة الطالب بالكاميرا</h3>
+          <p style="font-size:12.5px; color:#64748b;">وجّه الكاميرا نحو رمز الـ QR الخاص بالطالب لتسجيل الحضور أو إنهاء الخدمة فوراً.</p>
+
+          <div id="adminQrReader"></div>
+
+          <div class="scan-controls">
+            <button id="startScanBtn" class="btn-green" onclick="startAdminScanner()">▶️ فتح الكاميرا والبدء</button>
+            <button id="stopScanBtn" class="btn-gray hidden" onclick="stopAdminScanner()">⏹️ إيقاف الكاميرا</button>
+          </div>
+          <div id="scannerStatusErr" class="sys-alert hidden" style="margin-top:6px;"></div>
+
+          <div class="manual-scan-row">
+            <input type="text" id="manualScanRef" placeholder="أو اكتب رقم التذكرة يدوياً (OHI-S1-A-001)" style="direction:ltr; text-align:center;">
+            <button class="btn-blue" style="white-space:nowrap;" onclick="manualScanLookup()">بحث ←</button>
+          </div>
+
+          <div id="scanResultBox" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- تبويب 3: التقارير والتصدير -->
       <div id="reportsSection" class="card hidden">
         <div class="print-header">
           <h2>معهد أكتوبر العالي للهندسة والتكنولوجيا (OHI)</h2>
@@ -648,7 +692,7 @@
         </div>
       </div>
 
-      <!-- تبويب 3: إدارة السعة -->
+      <!-- تبويب 4: إدارة السعة -->
       <div id="slotsSection" class="card hidden no-print">
         <h3 style="margin-bottom:6px;">⏰ إدارة أيام وفترات التسجيل (تعديل السعة)</h3>
         <p id="slotsRoleNote" style="font-size:12px; color:#64748b; margin-bottom:10px;"></p>
@@ -729,7 +773,7 @@
   <script>
     // ================== الإعداد الوحيد المطلوب ==================
     // الصق هنا رابط /exec الخاص بـ Google Apps Script (Code.gs)
-    var API_URL = "https://script.google.com/a/macros/ohins.edu.eg/s/AKfycbwShbBIkIRiBG6dFkbBoArUbg5QPmvSYN9du18Hxk_O1apKOkcXj0zifEGTcrwd_EVr/exec";
+    var API_URL = "https://script.google.com/macros/s/AKfycbwShbBIkIRiBG6dFkbBoArUbg5QPmvSYN9du18Hxk_O1apKOkcXj0zifEGTcrwd_EVr/exec";
     // ============================================================
 
     var SITE_URL = (window.location.protocol.indexOf("http") === 0)
@@ -753,6 +797,10 @@
     var adminRole = "";
     var dashData = { bookings: [], slots: [], todayStr: "" };
     var activeModalRef = "";
+
+    var adminQrInstance = null;
+    var adminScannerRunning = false;
+    var adminScanBusy = false;
 
     /* ========== الاتصال بالـ API (Google Apps Script) ========== */
 
@@ -822,6 +870,7 @@
     }
 
     function backToStudentMode() {
+      stopAdminScanner();
       document.body.className = "mode-student";
       document.getElementById('adminModeView').classList.add('hidden');
       document.getElementById('studentModeView').classList.remove('hidden');
@@ -876,6 +925,9 @@
     });
     document.getElementById('adminPassInput').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') adminLogin();
+    });
+    document.getElementById('manualScanRef').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') manualScanLookup();
     });
 
     window.addEventListener('DOMContentLoaded', function() {
@@ -1429,6 +1481,7 @@
     }
 
     function logoutAdmin() {
+      stopAdminScanner();
       adminUser = "";
       adminPass = "";
       adminRole = "";
@@ -1637,6 +1690,249 @@
         setStatus(ref, btn.getAttribute('data-status'), btn);
       }
     });
+
+    /* ========== ماسح QR بالكاميرا داخل لوحة الأدمن ========== */
+
+    function openAdminScannerTab() {
+      switchTab('scanner', true);
+      window.scrollTo(0, 0);
+    }
+
+    function playScanBeep() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        g.gain.value = 0.08;
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start();
+        setTimeout(function() { osc.stop(); ctx.close(); }, 130);
+      } catch (e) {}
+    }
+
+    function extractRefFromQr(rawText) {
+      var s = String(rawText || "").trim();
+      if (!s) return "";
+      var m = s.match(/[?&]ref=([^&#]+)/i);
+      if (m && m[1]) {
+        try { return decodeURIComponent(m[1]).trim().toUpperCase(); } catch (e) { return m[1].trim().toUpperCase(); }
+      }
+      return s.toUpperCase();
+    }
+
+    function startAdminScanner() {
+      var err = document.getElementById('scannerStatusErr');
+      err.classList.add('hidden');
+      if (adminScannerRunning) return;
+
+      if (typeof Html5Qrcode === "undefined") {
+        err.innerText = "⚠️ تعذر تحميل مكتبة الكاميرا، تأكد من الاتصال بالإنترنت أو استخدم البحث اليدوي بالأسفل.";
+        err.classList.remove('hidden');
+        return;
+      }
+
+      adminScanBusy = false;
+      if (!adminQrInstance) adminQrInstance = new Html5Qrcode("adminQrReader");
+
+      var startBtn = document.getElementById('startScanBtn');
+      startBtn.disabled = true;
+      startBtn.innerText = "جاري فتح الكاميرا...";
+
+      adminQrInstance.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        function(decodedText) {
+          if (adminScanBusy) return;
+          adminScanBusy = true;
+          playScanBeep();
+          var ref = extractRefFromQr(decodedText);
+          document.getElementById('manualScanRef').value = ref;
+          stopAdminScanner();
+          lookupScannedTicket(ref);
+        },
+        function() {}
+      ).then(function() {
+        adminScannerRunning = true;
+        startBtn.disabled = false;
+        startBtn.innerText = "▶️ فتح الكاميرا والبدء";
+        startBtn.classList.add('hidden');
+        document.getElementById('stopScanBtn').classList.remove('hidden');
+      }).catch(function() {
+        adminScannerRunning = false;
+        startBtn.disabled = false;
+        startBtn.innerText = "▶️ فتح الكاميرا والبدء";
+        err.innerText = "⚠️ تعذر فتح الكاميرا — تأكد من السماح بصلاحية الكاميرا للمتصفح (HTTPS)، أو استخدم خانة رقم التذكرة يدوياً.";
+        err.classList.remove('hidden');
+      });
+    }
+
+    function stopAdminScanner() {
+      if (adminQrInstance && adminScannerRunning) {
+        adminScannerRunning = false;
+        adminQrInstance.stop().catch(function() {});
+      }
+      document.getElementById('startScanBtn').classList.remove('hidden');
+      document.getElementById('stopScanBtn').classList.add('hidden');
+    }
+
+    function manualScanLookup() {
+      var ref = extractRefFromQr(document.getElementById('manualScanRef').value);
+      if (!ref) return;
+      stopAdminScanner();
+      lookupScannedTicket(ref);
+    }
+
+    function lookupScannedTicket(ref) {
+      var box = document.getElementById('scanResultBox');
+      box.className = "scan-result-card";
+      box.innerHTML = '<div style="font-size:28px;">⏳</div><p style="font-weight:700;">جاري فحص التذكرة <span style="direction:ltr; display:inline-block;">' + esc(ref) + '</span>...</p>';
+
+      apiCall("verifyRef", { ref: ref }, function(res) {
+        var local = dashData.bookings.filter(function(x) { return String(x.ref || "").toUpperCase() === ref; })[0];
+        if (!res || !res.success) {
+          box.className = "scan-result-card is-danger";
+          box.innerHTML =
+            '<div style="font-size:40px;">❌</div>' +
+            '<h3 style="color:#dc2626; margin:4px 0;">تذكرة غير صالحة</h3>' +
+            '<p style="font-size:13px; color:#991b1b; font-weight:700;">' + esc(res ? res.message : "لم يتم العثور على التذكرة.") + '</p>' +
+            '<button class="btn-blue" style="width:100%; margin-top:12px;" data-scan-act="resume">📷 مسح تذكرة أخرى</button>';
+          return;
+        }
+        var b = res.booking;
+        if (local) {
+          b.studentId = local.studentId || b.studentIdMasked;
+          b.note = local.note || "";
+          b.handledBy = local.handledBy || "";
+        } else {
+          b.studentId = b.studentIdMasked || "--";
+        }
+        renderAdminScanResult(b, "");
+      }, function() {
+        box.className = "scan-result-card is-danger";
+        box.innerHTML =
+          '<p style="color:#dc2626; font-weight:700;">⚠️ تعذر الاتصال بالسيرفر، حاول مرة أخرى.</p>' +
+          '<button class="btn-blue" style="width:100%; margin-top:12px;" data-scan-act="resume">📷 إعادة المسح</button>';
+      });
+    }
+
+    function renderAdminScanResult(b, feedbackMsg) {
+      var box = document.getElementById('scanResultBox');
+      var cardCls = "scan-result-card is-ok";
+      var icon = "✅", heading = "تذكرة صحيحة ومعتمدة", headColor = "#059669";
+
+      if (b.status === "COMPLETED") {
+        cardCls = "scan-result-card is-danger";
+        icon = "⛔"; heading = "غير مسموح بالدخول — تذكرة مستخدمة!"; headColor = "#dc2626";
+      } else if (b.status === "CHECKED_IN") {
+        cardCls = "scan-result-card is-warn";
+        icon = "⚠️"; heading = "تم تسجيل حضور الطالب مسبقاً"; headColor = "#d97706";
+      } else if (b.status === "NEEDS_FOLLOWUP") {
+        cardCls = "scan-result-card is-warn";
+        icon = "🔄"; heading = "تذكرة قيد الاستكمال"; headColor = "#d97706";
+      }
+
+      var stripHtml = "";
+      if (b.status === "COMPLETED") {
+        stripHtml = '<div class="status-strip strip-red">🚫 ممنوع الدخول — أتم الطالب خدمته مسبقاً</div>';
+      } else if (b.status === "BOOKED" && b.livePunctuality) {
+        var lp = b.livePunctuality;
+        var sCls = lp.code === "ON_TIME" ? "strip-ok" : ((lp.code === "EARLY" || lp.code === "EARLY_DAY") ? "strip-warn" : "strip-red");
+        stripHtml = '<div class="status-strip ' + sCls + '">تقييم الوصول الآن: ' + esc(lp.label) + '</div>';
+      } else if (b.punctuality || b.punctualityLabel) {
+        var pTxt = b.punctuality || b.punctualityLabel;
+        var pCls = pTxt.indexOf("في الموعد") !== -1 ? "strip-ok" : ((pTxt.indexOf("مبكراً") !== -1 || pTxt.indexOf("متأخر") !== -1) ? "strip-warn" : "strip-red");
+        stripHtml = '<div class="status-strip ' + pCls + '">الالتزام المسجل: ' + esc(pTxt) + '</div>';
+      }
+
+      var estHtml = b.expectedTime
+        ? '<div class="est-time-grid" style="margin:8px 0;"><div class="est-box"><div class="est-lbl">الموعد التقديري للدور</div><div class="est-val">' + esc(b.expectedTime) + '</div></div><div class="est-box arrive"><div class="est-lbl">الحضور (قبلها بـ 15 د)</div><div class="est-val">' + esc(b.arriveByTime || "--") + '</div></div></div>'
+        : '';
+
+      var safeRef = esc(b.ref);
+      var actionsHtml = "";
+      if (b.status === "BOOKED" || b.status === "NEEDS_FOLLOWUP") {
+        actionsHtml =
+          '<textarea id="scanNoteInput" rows="2" placeholder="ملاحظة اختيارية (تُحفظ مع الإجراء)..." style="font-size:12.5px;"></textarea>' +
+          '<button class="btn-green" style="width:100%; font-size:15px;" data-scan-act="status" data-status="CHECKED_IN" data-ref="' + safeRef + '">✅ تأكيد حضور الطالب الآن</button>' +
+          '<button class="btn-purple" style="width:100%;" data-scan-act="modal" data-ref="' + safeRef + '">🔄 استكمال / نقل لموعد جديد</button>';
+      } else if (b.status === "CHECKED_IN") {
+        actionsHtml =
+          '<textarea id="scanNoteInput" rows="2" placeholder="ملاحظة اختيارية..." style="font-size:12.5px;"></textarea>' +
+          '<button class="btn-green" style="width:100%; background:#047857; font-size:15px;" data-scan-act="status" data-status="COMPLETED" data-ref="' + safeRef + '">🏁 إنهاء الخدمة بالكامل</button>' +
+          '<button class="btn-purple" style="width:100%;" data-scan-act="modal" data-ref="' + safeRef + '">🔄 لم يُكمل / نقل</button>';
+      } else if (b.status === "COMPLETED") {
+        actionsHtml = '<div class="sys-alert" style="margin:0;">⛔ الطالب أنهى خدمته بالفعل — غير مسموح له بالدخول مرة أخرى.</div>';
+      }
+
+      var fbHtml = feedbackMsg ? '<div class="sys-ok" style="margin:8px 0 0;">' + esc(feedbackMsg) + '</div>' : '';
+
+      box.className = cardCls;
+      box.innerHTML =
+        '<div style="font-size:40px;">' + icon + '</div>' +
+        '<h3 style="color:' + headColor + '; margin:4px 0;">' + heading + '</h3>' +
+        (b.queueNum ? '<div class="q-pill" style="font-size:20px; padding:4px 14px; margin:6px 0;">الدور: ' + b.queueNum + (b.maxCap ? ' / ' + b.maxCap : '') + '</div>' : '') +
+        stripHtml + estHtml +
+        '<div style="text-align:right; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; font-size:13px; line-height:1.8; margin-top:8px;">' +
+          '<div><strong>التذكرة:</strong> <span style="direction:ltr; display:inline-block;">' + safeRef + '</span></div>' +
+          '<div><strong>الطالب:</strong> ' + esc(b.name) + '</div>' +
+          '<div><strong>الكود الأكاديمي:</strong> ' + esc(b.studentId || b.studentIdMasked || "--") + '</div>' +
+          '<div><strong>الموعد:</strong> ' + esc(b.day) + ' (' + esc(b.date) + ') — ' + esc(b.time) + '</div>' +
+          (b.checkInTime ? '<div><strong>وقت الحضور:</strong> <span style="direction:ltr; display:inline-block;">' + esc(b.checkInTime) + '</span></div>' : '') +
+          (b.note ? '<div><strong>ملاحظة:</strong> ' + esc(b.note) + '</div>' : '') +
+          (b.handledBy ? '<div><strong>الموظف:</strong> ' + esc(b.handledBy) + '</div>' : '') +
+        '</div>' +
+        fbHtml +
+        '<div class="scan-actions">' + actionsHtml +
+          '<button class="btn-blue" style="width:100%;" data-scan-act="resume">📷 مسح الطالب التالي</button>' +
+        '</div>';
+    }
+
+    document.getElementById('scanResultBox').addEventListener('click', function(e) {
+      var btn = e.target.closest('button[data-scan-act]');
+      if (!btn || btn.disabled) return;
+      var act = btn.getAttribute('data-scan-act');
+      var ref = btn.getAttribute('data-ref');
+      if (act === 'resume') resumeAdminScan();
+      else if (act === 'modal') openFollowUpModal(ref);
+      else if (act === 'status') adminScanAction(ref, btn.getAttribute('data-status'), btn);
+    });
+
+    function adminScanAction(ref, newStatus, btn) {
+      var noteEl = document.getElementById('scanNoteInput');
+      var noteVal = noteEl ? noteEl.value.trim() : "";
+      if (btn) { btn.disabled = true; btn.innerText = "جاري الحفظ..."; }
+
+      apiCall("adminUpdateStatus", {
+        username: adminUser, password: adminPass, ref: ref, status: newStatus, note: noteVal
+      }, function(res) {
+        if (!res || !res.success) {
+          if (btn) btn.disabled = false;
+          alert(res ? res.message : "تعذر تنفيذ الإجراء.");
+          return;
+        }
+        loadDashboardRes(res);
+        var updated = dashData.bookings.filter(function(x) { return String(x.ref || "").toUpperCase() === String(ref).toUpperCase(); })[0];
+        if (updated) {
+          var msg = newStatus === "CHECKED_IN" ? "✅ تم تسجيل حضور الطالب بنجاح!" : "🏁 تم إنهاء الخدمة بنجاح!";
+          renderAdminScanResult(updated, msg);
+        }
+      }, function() {
+        if (btn) btn.disabled = false;
+        alert("تعذر الاتصال بالسيرفر، حاول مرة أخرى.");
+      });
+    }
+
+    function resumeAdminScan() {
+      document.getElementById('manualScanRef').value = "";
+      document.getElementById('scanResultBox').className = "hidden";
+      startAdminScanner();
+    }
+
+    /* ========== التقارير والتصدير ========== */
 
     function buildSummaryRows() {
       var map = {};
@@ -1899,13 +2195,17 @@
       });
     }
 
-    function switchTab(t) {
+    function switchTab(t, autoStartCam) {
+      if (t !== 'scanner') stopAdminScanner();
       document.getElementById('bookingsSection').classList.toggle('hidden', t !== 'bookings');
+      document.getElementById('scannerSection').classList.toggle('hidden', t !== 'scanner');
       document.getElementById('reportsSection').classList.toggle('hidden', t !== 'reports');
       document.getElementById('slotsSection').classList.toggle('hidden', t !== 'slots');
       document.getElementById('tabBookingsBtn').classList.toggle('active', t === 'bookings');
+      document.getElementById('tabScannerBtn').classList.toggle('active', t === 'scanner');
       document.getElementById('tabReportsBtn').classList.toggle('active', t === 'reports');
       document.getElementById('tabSlotsBtn').classList.toggle('active', t === 'slots');
+      if (t === 'scanner' && autoStartCam) startAdminScanner();
     }
 
     function safeCsvCell(v) {
